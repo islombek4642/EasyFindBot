@@ -9,6 +9,7 @@ import { Badge } from './Badge.jsx';
 import { CATEGORIES } from '../../constants/categories.js';
 
 const CATEGORY_ICON_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.icon]));
+const CATEGORY_COLOR_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.color]));
 const CATEGORY_GRADIENT_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.gradient]));
 
 export function VacancyCard({
@@ -128,6 +129,7 @@ export function VacancyCard({
 
   const isClosed = status === 'closed';
   const catIcon = CATEGORY_ICON_MAP[category] || 'solar:suitcase-tag-bold';
+  const catColor = CATEGORY_COLOR_MAP[category] || '#4F46E5';
   const catGradient = CATEGORY_GRADIENT_MAP[category] || 'linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%)';
 
   const formatCompactSalary = () => {
@@ -194,10 +196,13 @@ export function VacancyCard({
       onClick={onClick}
     >
       <div className="card-top">
+        <span className="card-cat-icon" style={{ background: catColor }}>
+          <Icon icon={catIcon} width="18" height="18" />
+        </span>
         <div className="card-title-group">
           <h4 className="card-job-title" title={title}>{title}</h4>
           <span className="card-company-name" title={displayCompany}>
-            <Icon icon="solar:buildings-2-bold" width="15" height="15" />
+            <Icon icon="solar:buildings-2-bold" width="14" height="14" />
             <span className="card-company-text">{displayCompany}</span>
           </span>
         </div>

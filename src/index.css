@@ -43,17 +43,17 @@
 
   --border-subtle: #E2E5EB;
   --border-card: #E6E8EE;
-  --border-focus: #2563EB;
+  --border-focus: #4F46E5;
 
   --text-primary: #0F172A;
   --text-secondary: #475569;
   --text-muted: #64748B;
   --text-inverse: #FFFFFF;
 
-  --accent-primary: #2563EB;
-  --accent-hover: #1D4ED8;
-  --accent-subtle: rgba(37, 99, 235, 0.1);
-  --accent-gradient: linear-gradient(135deg, #2563EB 0%, #0EA5E9 100%);
+  --accent-primary: #4F46E5;
+  --accent-hover: #4338CA;
+  --accent-subtle: rgba(79, 70, 229, 0.1);
+  --accent-gradient: linear-gradient(135deg, #4F46E5 0%, #2563EB 100%);
 
   --success: #059669;
   --success-subtle: rgba(5, 150, 105, 0.1);
@@ -83,17 +83,17 @@
 
   --border-subtle: rgba(255, 255, 255, 0.09);
   --border-card: rgba(255, 255, 255, 0.07);
-  --border-focus: #2AABEE;
+  --border-focus: #6366F1;
 
   --text-primary: #F8FAFC;
   --text-secondary: #9CA3AF;
   --text-muted: #6B7280;
   --text-inverse: #0B0C10;
 
-  --accent-primary: #2AABEE;
-  --accent-hover: #229ED9;
-  --accent-subtle: rgba(42, 171, 238, 0.13);
-  --accent-gradient: linear-gradient(135deg, #2AABEE 0%, #3B82F6 100%);
+  --accent-primary: #6366F1;
+  --accent-hover: #4F46E5;
+  --accent-subtle: rgba(99, 102, 241, 0.14);
+  --accent-gradient: linear-gradient(135deg, #4F46E5 0%, #3B82F6 100%);
 
   --success: #34D399;
   --success-subtle: rgba(52, 211, 153, 0.13);

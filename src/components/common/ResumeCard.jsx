@@ -9,6 +9,7 @@ import { Badge } from './Badge.jsx';
 import { CATEGORIES } from '../../constants/categories.js';
 
 const CATEGORY_ICON_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.icon]));
+const CATEGORY_COLOR_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.color]));
 const CATEGORY_GRADIENT_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.gradient]));
 
 export function ResumeCard({
@@ -89,15 +90,21 @@ export function ResumeCard({
     );
   }
 
+  const catIcon = CATEGORY_ICON_MAP[category] || 'solar:user-bold';
+  const catColor = CATEGORY_COLOR_MAP[category] || '#4F46E5';
+
   return (
     <div className={`glass-card resume-card ${className}`} onClick={onClick}>
       <div className="card-top">
+        <span className="card-cat-icon" style={{ background: catColor }}>
+          <Icon icon={catIcon} width="18" height="18" />
+        </span>
         <div className="card-title-group">
           <h4 className="card-job-title" title={title || candidateName || t('profile.role_seeker')}>
             {title || candidateName || t('profile.role_seeker')}
           </h4>
           <span className="card-company-name">
-            <Icon icon="solar:user-bold" width="15" height="15" />
+            <Icon icon="solar:user-bold" width="14" height="14" />
             <span className="card-company-text">
               {candidateName || t(`categories.${category}`) || category}
             </span>
