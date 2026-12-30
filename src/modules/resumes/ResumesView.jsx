@@ -85,6 +85,15 @@ export function ResumesView() {
     fetchResumes(nextPage, true);
   };
 
+  const categoryOptions = [
+    { value: 'all', label: t('categories.all'), icon: 'flat-color-icons:list' },
+    ...CATEGORIES.map((c) => ({
+      value: c.id,
+      label: t(`categories.${c.id}`) || c.id,
+      icon: c.icon,
+    })),
+  ];
+
   const regionOptions = [
     { value: 'all', label: t('regions.all'), icon: 'solar:map-point-wave-bold' },
     ...REGIONS.map((r) => ({
@@ -151,7 +160,7 @@ export function ResumesView() {
           aria-label="Toggle layout"
         />
         <Button
-          variant={showFilters ? 'primary' : 'secondary'}
+          variant={showFilters || selectedCategory !== 'all' || selectedRegion !== 'all' ? 'primary' : 'secondary'}
           size="md"
           icon="solar:tuning-bold"
           onClick={() => setShowFilters(!showFilters)}
@@ -159,10 +168,18 @@ export function ResumesView() {
         />
       </div>
 
-      {/* Smooth Collapsible Filter Drawer */}
+      {/* Smooth Collapsible Unified Filter Drawer */}
       <div className={`filter-drawer-wrap ${showFilters ? 'open' : ''}`}>
         <div className="filter-drawer-inner">
           <div className="glass-card filter-panel">
+            <Select
+              label={t('vacancies.filter_category')}
+              icon="flat-color-icons:list"
+              options={categoryOptions}
+              value={selectedCategory}
+              onChange={(e) => setSelectedCategory(e.target.value)}
+            />
+
             <Select
               label={t('vacancies.filter_region')}
               icon="solar:map-point-bold"
@@ -185,32 +202,6 @@ export function ResumesView() {
             </div>
           </div>
         </div>
-      </div>
-
-      {/* 1-Tap Category Chips */}
-      <div className="chip-strip">
-        <button
-          type="button"
-          className={`chip-btn ${selectedCategory === 'all' ? 'active' : ''}`}
-          onClick={() => setSelectedCategory('all')}
-        >
-          <Icon icon="flat-color-icons:list" width="15" height="15" />
-          {t('categories.all')}
-        </button>
-        {CATEGORIES.map((cat) => {
-          const isSel = selectedCategory === cat.id;
-          return (
-            <button
-              key={cat.id}
-              type="button"
-              className={`chip-btn ${isSel ? 'active' : ''}`}
-              onClick={() => setSelectedCategory(cat.id)}
-            >
-              <Icon icon={cat.icon} width="14" height="14" />
-              {t(`categories.${cat.id}`) || cat.id}
-            </button>
-          );
-        })}
       </div>
 
       {/* Resumes Feed */}

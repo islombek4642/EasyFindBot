@@ -144,6 +144,9 @@ export function AdminPanelView({ onExit }) {
   const [channelBusy, setChannelBusy] = useState(false);
   const [audience, setAudience] = useState('all');
   const [broadcastText, setBroadcastText] = useState('');
+  const [mediaType, setMediaType] = useState('text');
+  const [mediaUrl, setMediaUrl] = useState('');
+  const [broadcastButtons, setBroadcastButtons] = useState([]);
   const [broadcastBusy, setBroadcastBusy] = useState(false);
   const [broadcastResult, setBroadcastResult] = useState(null);
 
@@ -345,14 +348,23 @@ export function AdminPanelView({ onExit }) {
   };
 
   const handleSendBroadcast = async () => {
-    if (!broadcastText.trim()) return;
+    if (mediaType === 'text' && !broadcastText.trim()) return;
+    if ((mediaType === 'photo' || mediaType === 'video') && !mediaUrl.trim()) return;
     try {
       setBroadcastBusy(true);
       setBroadcastResult(null);
-      const res = await api.adminBroadcast({ audience, text: broadcastText.trim() });
+      const res = await api.adminBroadcast({
+        audience,
+        text: broadcastText.trim(),
+        mediaType,
+        mediaUrl: mediaUrl.trim(),
+        buttons: broadcastButtons.filter((b) => b.text.trim() && b.url.trim()),
+      });
       if (res?.success) {
         setBroadcastResult(res);
         setBroadcastText('');
+        setMediaUrl('');
+        setBroadcastButtons([]);
       } else {
         notify(res?.error || t('common.error'));
       }
@@ -361,6 +373,18 @@ export function AdminPanelView({ onExit }) {
     } finally {
       setBroadcastBusy(false);
     }
+  };
+
+  const handleAddBroadcastBtn = () => {
+    setBroadcastButtons((prev) => [...prev, { text: '', url: '' }]);
+  };
+
+  const handleUpdateBroadcastBtn = (idx, field, val) => {
+    setBroadcastButtons((prev) => prev.map((b, i) => (i === idx ? { ...b, [field]: val } : b)));
+  };
+
+  const handleRemoveBroadcastBtn = (idx) => {
+    setBroadcastButtons((prev) => prev.filter((_, i) => i !== idx));
   };
 
   const stats = dashboard?.stats || {};
@@ -758,7 +782,7 @@ export function AdminPanelView({ onExit }) {
           {/* Broadcast */}
           <div className="glass-card admin-chart-card">
             <div className="admin-chart-title">
-              <Icon icon="solar:megaphone-bold" width="18" height="18" />
+              <Icon icon="flat-color-icons:advertising" width="20" height="20" />
               <span>{t('admin.broadcast_title')}</span>
             </div>
 
@@ -779,12 +803,109 @@ export function AdminPanelView({ onExit }) {
               ))}
             </div>
 
+            <div className="chip-strip">
+              {[
+                { id: 'text', label: t('admin.broadcast_media_text'), icon: 'flat-color-icons:document' },
+                { id: 'photo', label: t('admin.broadcast_media_photo'), icon: 'flat-color-icons:gallery' },
+                { id: 'video', label: t('admin.broadcast_media_video'), icon: 'flat-color-icons:clapperboard' },
+              ].map((mt) => (
+                <button
+                  key={mt.id}
+                  type="button"
+                  className={`chip-btn ${mediaType === mt.id ? 'active' : ''}`}
+                  onClick={() => setMediaType(mt.id)}
+                >
+                  <Icon icon={mt.icon} width="15" height="15" />
+                  <span>{mt.label}</span>
+                </button>
+              ))}
+            </div>
+
+            {mediaType !== 'text' && (
+              <Input
+                placeholder={t('admin.broadcast_media_url')}
+                icon="solar:link-bold"
+                value={mediaUrl}
+                onChange={(e) => setMediaUrl(e.target.value)}
+              />
+            )}
+
             <textarea
               className="textarea-field"
               placeholder={t('admin.broadcast_placeholder')}
               value={broadcastText}
               onChange={(e) => setBroadcastText(e.target.value)}
             />
+
+            {/* Dynamic Inline Link Buttons */}
+            <div className="broadcast-buttons-box">
+              <div className="broadcast-buttons-head">
+                <span className="input-label">{t('admin.broadcast_buttons_title')}</span>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  icon="solar:add-circle-bold"
+                  onClick={handleAddBroadcastBtn}
+                >
+                  {t('admin.broadcast_add_btn')}
+                </Button>
+              </div>
+
+              {broadcastButtons.map((btn, idx) => (
+                <div key={idx} className="broadcast-btn-row">
+                  <Input
+                    placeholder={t('admin.broadcast_btn_label')}
+                    value={btn.text}
+                    onChange={(e) => handleUpdateBroadcastBtn(idx, 'text', e.target.value)}
+                    className="search-toolbar-input"
+                  />
+                  <Input
+                    placeholder={t('admin.broadcast_btn_url')}
+                    value={btn.url}
+                    onChange={(e) => handleUpdateBroadcastBtn(idx, 'url', e.target.value)}
+                    className="search-toolbar-input"
+                  />
+                  <Button
+                    variant="danger"
+                    size="sm"
+                    icon="solar:trash-bin-trash-bold"
+                    onClick={() => handleRemoveBroadcastBtn(idx)}
+                    aria-label="Remove"
+                  />
+                </div>
+              ))}
+            </div>
+
+            {/* Live Telegram Message Preview */}
+            {(broadcastText.trim() || mediaUrl.trim() || broadcastButtons.length > 0) && (
+              <div className="broadcast-preview-card">
+                <div className="broadcast-preview-badge">{t('admin.broadcast_preview')}</div>
+                {mediaType === 'photo' && mediaUrl.startsWith('http') && (
+                  <img src={mediaUrl} alt="Preview" className="broadcast-preview-img" />
+                )}
+                {mediaType === 'video' && mediaUrl.trim() && (
+                  <div className="broadcast-preview-video">
+                    <Icon icon="flat-color-icons:clapperboard" width="22" height="22" />
+                    <span className="card-company-text">{mediaUrl}</span>
+                  </div>
+                )}
+                {broadcastText.trim() && (
+                  <div className="broadcast-preview-text">{broadcastText}</div>
+                )}
+                {broadcastButtons.some((b) => b.text.trim() && b.url.trim()) && (
+                  <div className="broadcast-preview-btns">
+                    {broadcastButtons
+                      .filter((b) => b.text.trim() && b.url.trim())
+                      .map((b, idx) => (
+                        <div key={idx} className="broadcast-preview-btn">
+                          <span>{b.text}</span>
+                          <Icon icon="solar:arrow-right-up-linear" width="14" height="14" />
+                        </div>
+                      ))}
+                  </div>
+                )}
+              </div>
+            )}
 
             {broadcastResult && (
               <Badge variant="success" icon="solar:check-circle-bold">
@@ -801,7 +922,7 @@ export function AdminPanelView({ onExit }) {
               size="md"
               icon="solar:plain-bold"
               loading={broadcastBusy}
-              disabled={!broadcastText.trim()}
+              disabled={mediaType === 'text' ? !broadcastText.trim() : !mediaUrl.trim()}
               onClick={handleSendBroadcast}
             >
               {t('admin.btn_send_broadcast')}
