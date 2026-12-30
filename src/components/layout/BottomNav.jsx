@@ -87,8 +87,6 @@ export function BottomNav({ activeTab, onTabChange }) {
     };
   }, []);
 
-  if (activeTab === ROUTES.ADMIN) return null;
-
   const tgUser = typeof window !== 'undefined' ? window.Telegram?.WebApp?.initDataUnsafe?.user : null;
   const profilePhoto = user?.photo_url || tgUser?.photo_url || null;
   const profileInitial = (
@@ -148,6 +146,8 @@ export function BottomNav({ activeTab, onTabChange }) {
       window.removeEventListener('resize', updateGlider);
     };
   }, [activeTab, isAdmin, lang]);
+
+  if (activeTab === ROUTES.ADMIN) return null;
 
   const handleTabClick = (key) => {
     if (activeTab === key) return;
