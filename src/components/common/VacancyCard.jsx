@@ -9,7 +9,7 @@ import { Badge } from './Badge.jsx';
 import { CATEGORIES } from '../../constants/categories.js';
 
 const CATEGORY_ICON_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.icon]));
-const CATEGORY_COLOR_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.color]));
+const CATEGORY_GRADIENT_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.gradient]));
 
 export function VacancyCard({
   vacancy,
@@ -128,7 +128,7 @@ export function VacancyCard({
 
   const isClosed = status === 'closed';
   const catIcon = CATEGORY_ICON_MAP[category] || 'solar:suitcase-tag-bold';
-  const catColor = CATEGORY_COLOR_MAP[category] || '#0A84FF';
+  const catGradient = CATEGORY_GRADIENT_MAP[category] || 'linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%)';
 
   const formatCompactSalary = () => {
     if (salaryType === 'negotiable' || (!Number(salaryMin) && !Number(salaryMax))) {
@@ -147,35 +147,32 @@ export function VacancyCard({
     const sal = formatCompactSalary();
     return (
       <div
-        className={`glass-card card-compact ${isClosed ? 'vacancy-card-closed' : ''} ${className}`}
+        className={`hub-card hub-vacancy-card ${isClosed ? 'vacancy-card-closed' : ''} ${className}`}
+        style={{ background: catGradient }}
         onClick={onClick}
       >
-        <div className="card-compact-top">
-          <span className="card-cat-icon" style={{ background: catColor }}>
-            <Icon icon={catIcon} width="18" height="18" />
-          </span>
-          {hasApplied && (
-            <Badge variant="primary" icon="solar:check-circle-bold">
-              {t('vacancies.applied_btn')}
-            </Badge>
-          )}
-          {!hasApplied && isClosed && (
-            <span className="card-compact-status-dot" style={{ background: 'var(--danger)' }} />
-          )}
-        </div>
+        <span className="hub-pill hub-salary-pill">
+          <span
+            className="hub-live-dot"
+            style={
+              isClosed
+                ? { background: '#F87171', boxShadow: '0 0 8px #F87171' }
+                : hasApplied
+                  ? { background: '#38BDF8', boxShadow: '0 0 8px #38BDF8' }
+                  : undefined
+            }
+          />
+          <span className="hub-salary-text">{sal.text}</span>
+        </span>
 
-        <div className="card-compact-body">
-          <h4 className="card-compact-title" title={title}>{title}</h4>
-          <span className="card-compact-sub" title={displayCompany}>
+        <div className="hub-vacancy-body">
+          <h4 className="hub-vacancy-title" title={title}>{title}</h4>
+          <span className="hub-vacancy-sub" title={displayCompany}>
             {displayCompany}
           </span>
         </div>
 
-        <div className={`card-compact-salary ${sal.isNegotiable ? 'negotiable' : ''}`}>
-          {sal.text}
-        </div>
-
-        <div className="card-compact-footer">
+        <div className="hub-vacancy-footer">
           <span className="card-compact-region">
             <Icon icon="solar:map-point-bold" width="12" height="12" />
             <span>{t(`regions.${region}`) || region}</span>
@@ -185,6 +182,8 @@ export function VacancyCard({
             {viewsCount}
           </span>
         </div>
+
+        <Icon icon={catIcon} width="68" height="68" className="hub-watermark" />
       </div>
     );
   }

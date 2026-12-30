@@ -9,7 +9,7 @@ import { Badge } from './Badge.jsx';
 import { CATEGORIES } from '../../constants/categories.js';
 
 const CATEGORY_ICON_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.icon]));
-const CATEGORY_COLOR_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.color]));
+const CATEGORY_GRADIENT_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.gradient]));
 
 export function ResumeCard({
   resume,
@@ -51,39 +51,40 @@ export function ResumeCard({
 
   if (compact) {
     const catIcon = CATEGORY_ICON_MAP[category] || 'solar:user-bold';
-    const catColor = CATEGORY_COLOR_MAP[category] || '#0A84FF';
+    const catGradient = CATEGORY_GRADIENT_MAP[category] || 'linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%)';
     return (
-      <div className={`glass-card card-compact ${className}`} onClick={onClick}>
-        <div className="card-compact-top">
-          <span className="card-cat-icon" style={{ background: catColor }}>
-            <Icon icon={catIcon} width="18" height="18" />
-          </span>
-          <Badge variant="neutral">
-            {experienceYears} {t('common.experience_years')}
-          </Badge>
-        </div>
+      <div
+        className={`hub-card hub-vacancy-card ${className}`}
+        style={{ background: catGradient }}
+        onClick={onClick}
+      >
+        <span className="hub-pill">
+          <span className="hub-live-dot" />
+          <span>{experienceYears} {t('common.experience_years')}</span>
+        </span>
 
-        <div className="card-compact-body">
-          <h4 className="card-compact-title" title={title || candidateName}>
+        <div className="hub-vacancy-body">
+          <h4 className="hub-vacancy-title" title={title || candidateName}>
             {title || candidateName || t('profile.role_seeker')}
           </h4>
-          <span className="card-compact-sub">
+          <span className="hub-vacancy-sub">
             {candidateName || t(`categories.${category}`) || category}
           </span>
         </div>
 
-        {expectedSalary && (
-          <div className="card-compact-salary">
-            {Number(expectedSalary) ? `${Number(expectedSalary).toLocaleString()} ${salaryCurrency}` : expectedSalary}
-          </div>
-        )}
-
-        <div className="card-compact-footer">
+        <div className="hub-vacancy-footer">
           <span className="card-compact-region">
             <Icon icon="solar:map-point-bold" width="12" height="12" />
             <span>{t(`regions.${region}`) || region}</span>
           </span>
+          {expectedSalary && (
+            <span className="card-compact-views">
+              {Number(expectedSalary) ? `${Number(expectedSalary).toLocaleString()} ${salaryCurrency}` : expectedSalary}
+            </span>
+          )}
         </div>
+
+        <Icon icon={catIcon} width="68" height="68" className="hub-watermark" />
       </div>
     );
   }
