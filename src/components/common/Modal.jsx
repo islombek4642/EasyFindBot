@@ -105,6 +105,42 @@ export function Modal({
     };
   }, [isOpen, onClose]);
 
+  const isCenter = variant === 'center';
+
+  useEffect(() => {
+    if (!isDragging || isCenter) return;
+
+    const handlePointerMove = (e) => {
+      currentYRef.current = e.clientY;
+      const deltaY = currentYRef.current - startYRef.current;
+      if (deltaY > 0) {
+        setDragY(deltaY);
+      } else {
+        setDragY(0);
+      }
+    };
+
+    const handlePointerEnd = () => {
+      setIsDragging(false);
+      const deltaY = currentYRef.current - startYRef.current;
+      if (deltaY > 80) {
+        if (onClose) onClose();
+      } else {
+        setDragY(0);
+      }
+    };
+
+    window.addEventListener('pointermove', handlePointerMove);
+    window.addEventListener('pointerup', handlePointerEnd);
+    window.addEventListener('pointercancel', handlePointerEnd);
+
+    return () => {
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerup', handlePointerEnd);
+      window.removeEventListener('pointercancel', handlePointerEnd);
+    };
+  }, [isDragging, isCenter, onClose]);
+
   if (!shouldRender) return null;
 
   const handleBackdropClick = (e) => {
@@ -113,46 +149,14 @@ export function Modal({
     }
   };
 
-  const isCenter = variant === 'center';
-
-  // Swipe-down touch event handlers
-  const handleTouchStart = (e) => {
+  // Unified pointer-down handler (works for both mouse & touch)
+  const handlePointerDown = (e) => {
     if (isCenter) return;
-    const touch = e.touches[0];
-    startYRef.current = touch.clientY;
-    currentYRef.current = touch.clientY;
+    if (e.button !== undefined && e.button !== 0) return;
+    if (e.target && e.target.closest && e.target.closest('button')) return;
+    startYRef.current = e.clientY;
+    currentYRef.current = e.clientY;
     setIsDragging(true);
-  };
-
-  const handleTouchMove = (e) => {
-    if (!isDragging || isCenter) return;
-    const touch = e.touches[0];
-    currentYRef.current = touch.clientY;
-    const deltaY = currentYRef.current - startYRef.current;
-
-    // Only allow dragging downward
-    if (deltaY > 0) {
-      if (e.cancelable) e.preventDefault();
-      setDragY(deltaY);
-    } else {
-      setDragY(0);
-    }
-  };
-
-  const handleTouchEnd = () => {
-    if (!isDragging || isCenter) return;
-    setIsDragging(false);
-    const deltaY = currentYRef.current - startYRef.current;
-
-    // If dragged downward more than 80px, dismiss modal
-    if (deltaY > 80) {
-      if (onClose) {
-        onClose();
-      }
-    } else {
-      // Spring back up
-      setDragY(0);
-    }
   };
 
   const modalNode = (
@@ -174,9 +178,7 @@ export function Modal({
         {!isCenter && showHandle && (
           <div
             className="modal-sheet-handle-zone"
-            onTouchStart={handleTouchStart}
-            onTouchMove={handleTouchMove}
-            onTouchEnd={handleTouchEnd}
+            onPointerDown={handlePointerDown}
           >
             <div className="modal-sheet-handle" />
           </div>
@@ -185,9 +187,7 @@ export function Modal({
         {(title || onClose) && (
           <div
             className="modal-header"
-            onTouchStart={handleTouchStart}
-            onTouchMove={handleTouchMove}
-            onTouchEnd={handleTouchEnd}
+            onPointerDown={handlePointerDown}
           >
             <h3 className="modal-title">{title}</h3>
             {onClose && (
