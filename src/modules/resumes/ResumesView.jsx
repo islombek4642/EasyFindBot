@@ -123,25 +123,26 @@ export function ResumesView() {
 
   return (
     <div className="page-content">
-      {/* Top Banner to Create/Edit Resume */}
-      <div className="glass-card resume-cta-banner">
-        <div className="resume-cta-left">
-          <span className="bento-icon-box">
-            <Icon icon="solar:user-hand-up-bold" width="18" height="18" />
-          </span>
-          <div className="resume-cta-title">
-            {resume ? t('resumes.edit_btn') : t('resumes.create_btn')}
-          </div>
-        </div>
-        <Button
-          variant="primary"
-          size="sm"
-          icon={resume ? 'solar:pen-bold' : 'solar:add-circle-bold'}
-          onClick={() => setShowCreateModal(true)}
-        >
+      {/* Top Gradient Bento Banner to Create/Edit Resume */}
+      <button
+        type="button"
+        className="hub-card hub-card-wide hub-emerald"
+        onClick={() => setShowCreateModal(true)}
+      >
+        <span className="hub-pill">
+          <span className="hub-live-dot" />
+          <span>{t('resumes.title')}</span>
+        </span>
+        <span className="hub-title">
           {resume ? t('resumes.edit_btn') : t('resumes.create_btn')}
-        </Button>
-      </div>
+        </span>
+        <Icon
+          icon={resume ? 'solar:pen-bold' : 'solar:user-hand-up-bold'}
+          width="74"
+          height="74"
+          className="hub-watermark"
+        />
+      </button>
 
       {/* Search & Filter Bar */}
       <div className="search-toolbar">

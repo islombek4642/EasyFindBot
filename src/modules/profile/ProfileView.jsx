@@ -200,77 +200,72 @@ export function ProfileView({ initialModal = null, onClearInitialModal = null })
         </div>
       </div>
 
-      {/* Role-Specific Bento Quick Actions */}
+      {/* Role-Specific Gradient Bento Hub Actions */}
       {isEmployer ? (
-        <div className="menu-list">
-          <div
-            className="glass-card menu-row"
-            onClick={() => setShowEmployerVacancies(true)}
-          >
-            <div className="menu-row-left">
-              <span className="bento-icon-box">
-                <Icon icon="solar:documents-minimalistic-bold" width="18" height="18" />
-              </span>
-              <span className="menu-row-label">{t('profile.my_vacancies')}</span>
-            </div>
-            <Icon icon="solar:alt-arrow-right-linear" width="18" height="18" className="menu-row-chevron" />
-          </div>
-        </div>
+        <button
+          type="button"
+          className="hub-card hub-card-wide hub-indigo"
+          onClick={() => setShowEmployerVacancies(true)}
+        >
+          <span className="hub-pill">
+            <span className="hub-live-dot" />
+            <span>{t('profile.role_employer_short')}</span>
+          </span>
+          <span className="hub-title">{t('profile.my_vacancies')}</span>
+          <Icon icon="solar:documents-minimalistic-bold" width="74" height="74" className="hub-watermark" />
+        </button>
       ) : (
         <div className="bento-grid">
           <button
             type="button"
-            className="glass-card bento-tile bento-tile-clickable"
+            className="hub-card hub-indigo"
             onClick={() => setShowSeekerApplications(true)}
           >
-            <div className="bento-tile-top">
-              <span className="bento-icon-box">
-                <Icon icon="solar:letter-opened-bold" width="18" height="18" />
-              </span>
-              <Icon icon="solar:alt-arrow-right-linear" width="16" height="16" className="menu-row-chevron" />
-            </div>
-            <span className="bento-label">{t('profile.my_applications')}</span>
+            <span className="hub-pill">
+              <span className="hub-live-dot" />
+              <span>{t('statuses.applied')}</span>
+            </span>
+            <span className="hub-title">{t('profile.my_applications')}</span>
+            <Icon icon="solar:letter-opened-bold" width="66" height="66" className="hub-watermark" />
           </button>
 
           <button
             type="button"
-            className="glass-card bento-tile bento-tile-clickable"
+            className="hub-card hub-emerald"
             onClick={() => setShowResumeModal(true)}
           >
-            <div className="bento-tile-top">
-              <span className="bento-icon-box success">
-                <Icon icon="solar:user-hand-up-bold" width="18" height="18" />
-              </span>
-              <Icon icon="solar:alt-arrow-right-linear" width="16" height="16" className="menu-row-chevron" />
-            </div>
-            <span className="bento-label">
+            <span className="hub-pill">
+              <span className="hub-live-dot" />
+              <span>{resume ? t('statuses.approved') : t('nav.post_job')}</span>
+            </span>
+            <span className="hub-title">
               {resume ? t('resumes.edit_btn') : t('resumes.create_btn')}
             </span>
+            <Icon icon="solar:user-hand-up-bold" width="66" height="66" className="hub-watermark" />
           </button>
 
           <button
             type="button"
-            className="glass-card bento-tile bento-tile-clickable"
+            className="hub-card hub-purple"
             onClick={() => setShowSubscriptions(true)}
           >
-            <div className="bento-tile-top">
-              <span className="bento-icon-box orange">
-                <Icon icon="solar:bell-bing-bold" width="18" height="18" />
-              </span>
-              <Icon icon="solar:alt-arrow-right-linear" width="16" height="16" className="menu-row-chevron" />
-            </div>
-            <span className="bento-label">{t('profile.subscriptions')}</span>
+            <span className="hub-pill">
+              <Icon icon="solar:bell-bing-bold" width="12" height="12" />
+              <span>{t('statuses.approved')}</span>
+            </span>
+            <span className="hub-title">{t('profile.subscriptions')}</span>
+            <Icon icon="solar:bell-bing-bold" width="66" height="66" className="hub-watermark" />
           </button>
 
-          <div className="glass-card bento-tile">
-            <div className="bento-tile-top">
-              <span className={`bento-icon-box ${resume ? 'purple' : 'indigo'}`}>
-                <Icon icon={resume ? 'solar:check-circle-bold' : 'solar:document-text-bold'} width="18" height="18" />
-              </span>
-            </div>
-            <span className="bento-label">
+          <div className="hub-card hub-amber">
+            <span className="hub-pill">
+              <Icon icon={resume ? 'solar:check-circle-bold' : 'solar:document-text-bold'} width="12" height="12" />
+              <span>{t('nav.resumes')}</span>
+            </span>
+            <span className="hub-title">
               {resume ? t('resumes.has_resume') : t('resumes.no_resume')}
             </span>
+            <Icon icon="solar:document-text-bold" width="66" height="66" className="hub-watermark" />
           </div>
         </div>
       )}

@@ -424,53 +424,52 @@ export function AdminPanelView({ onExit }) {
           ) : (
             <>
               <div className="admin-kpi-grid">
-                <div className="glass-card admin-kpi-card">
-                  <div className="admin-kpi-head">
-                    <span className="bento-icon-box">
-                      <Icon icon="solar:users-group-rounded-bold" width="18" height="18" />
-                    </span>
-                    <span className="admin-kpi-delta">
-                      {t('admin.today_plus', { count: stats.newUsers24h || 0 })}
-                    </span>
+                <div className="hub-card hub-indigo">
+                  <span className="hub-pill">
+                    <span className="hub-live-dot" />
+                    <span>{t('admin.today_plus', { count: stats.newUsers24h || 0 })}</span>
+                  </span>
+                  <div>
+                    <div className="hub-kpi-val">{stats.totalUsers || 0}</div>
+                    <div className="hub-kpi-sub">{t('admin.kpi_users')}</div>
                   </div>
-                  <div className="admin-kpi-val">{stats.totalUsers || 0}</div>
-                  <div className="admin-kpi-label">{t('admin.kpi_users')}</div>
+                  <Icon icon="solar:users-group-rounded-bold" width="64" height="64" className="hub-watermark" />
                 </div>
 
-                <div className="glass-card admin-kpi-card">
-                  <div className="admin-kpi-head">
-                    <span className="bento-icon-box success">
-                      <Icon icon="solar:suitcase-tag-bold" width="18" height="18" />
-                    </span>
-                    <span className="admin-kpi-delta">
-                      {t('admin.today_plus', { count: stats.newVacancies24h || 0 })}
-                    </span>
+                <div className="hub-card hub-emerald">
+                  <span className="hub-pill">
+                    <span className="hub-live-dot" />
+                    <span>{t('admin.today_plus', { count: stats.newVacancies24h || 0 })}</span>
+                  </span>
+                  <div>
+                    <div className="hub-kpi-val">{stats.totalVacancies || 0}</div>
+                    <div className="hub-kpi-sub">{t('admin.kpi_vacancies')}</div>
                   </div>
-                  <div className="admin-kpi-val">{stats.totalVacancies || 0}</div>
-                  <div className="admin-kpi-label">{t('admin.kpi_vacancies')}</div>
+                  <Icon icon="solar:suitcase-tag-bold" width="64" height="64" className="hub-watermark" />
                 </div>
 
-                <div className="glass-card admin-kpi-card">
-                  <div className="admin-kpi-head">
-                    <span className="bento-icon-box purple">
-                      <Icon icon="solar:letter-opened-bold" width="18" height="18" />
-                    </span>
-                    <span className="admin-kpi-delta">
-                      {t('admin.today_plus', { count: stats.newApplications24h || 0 })}
-                    </span>
+                <div className="hub-card hub-purple">
+                  <span className="hub-pill">
+                    <span className="hub-live-dot" />
+                    <span>{t('admin.today_plus', { count: stats.newApplications24h || 0 })}</span>
+                  </span>
+                  <div>
+                    <div className="hub-kpi-val">{stats.totalApplications || 0}</div>
+                    <div className="hub-kpi-sub">{t('admin.kpi_apps')}</div>
                   </div>
-                  <div className="admin-kpi-val">{stats.totalApplications || 0}</div>
-                  <div className="admin-kpi-label">{t('admin.kpi_apps')}</div>
+                  <Icon icon="solar:letter-opened-bold" width="64" height="64" className="hub-watermark" />
                 </div>
 
-                <div className="glass-card admin-kpi-card">
-                  <div className="admin-kpi-head">
-                    <span className="bento-icon-box orange">
-                      <Icon icon="solar:document-text-bold" width="18" height="18" />
-                    </span>
+                <div className="hub-card hub-amber">
+                  <span className="hub-pill">
+                    <Icon icon="solar:document-text-bold" width="12" height="12" />
+                    <span>{t('admin.status_active')}</span>
+                  </span>
+                  <div>
+                    <div className="hub-kpi-val">{stats.activeResumes || 0}</div>
+                    <div className="hub-kpi-sub">{t('admin.kpi_resumes')}</div>
                   </div>
-                  <div className="admin-kpi-val">{stats.activeResumes || 0}</div>
-                  <div className="admin-kpi-label">{t('admin.kpi_resumes')}</div>
+                  <Icon icon="solar:document-text-bold" width="64" height="64" className="hub-watermark" />
                 </div>
               </div>
 
