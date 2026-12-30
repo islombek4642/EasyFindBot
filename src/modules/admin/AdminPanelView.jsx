@@ -352,11 +352,11 @@ export function AdminPanelView({ onExit }) {
   const employersPct = 100 - seekersPct;
 
   const adminTabs = [
-    { key: ADMIN_TABS.STATS, label: t('admin.tab_stats'), icon: 'fluent-emoji:bar-chart' },
-    { key: ADMIN_TABS.MODERATION, label: t('admin.tab_mod'), icon: 'fluent-emoji:memo' },
-    { key: ADMIN_TABS.USERS, label: t('admin.tab_users'), icon: 'fluent-emoji:busts-in-silhouette' },
+    { key: ADMIN_TABS.STATS, label: t('admin.tab_stats'), icon: 'flat-color-icons:bar-chart' },
+    { key: ADMIN_TABS.MODERATION, label: t('admin.tab_mod'), icon: 'flat-color-icons:approval' },
+    { key: ADMIN_TABS.USERS, label: t('admin.tab_users'), icon: 'flat-color-icons:conference-call' },
     ...(isSuperAdmin
-      ? [{ key: ADMIN_TABS.SETTINGS, label: t('admin.tab_settings'), icon: 'fluent-emoji:megaphone' }]
+      ? [{ key: ADMIN_TABS.SETTINGS, label: t('admin.tab_settings'), icon: 'flat-color-icons:settings' }]
       : []),
     { key: 'exit', label: t('admin.tab_exit'), icon: 'solar:logout-2-bold' },
   ];
@@ -384,7 +384,7 @@ export function AdminPanelView({ onExit }) {
                 <div className="glass-card admin-kpi-card">
                   <div className="admin-kpi-head">
                     <span className="bento-icon-box">
-                      <Icon icon="fluent-emoji:busts-in-silhouette" width="20" height="20" />
+                      <Icon icon="flat-color-icons:conference-call" width="20" height="20" />
                     </span>
                     <span className="admin-kpi-delta">
                       {t('admin.today_plus', { count: stats.newUsers24h || 0 })}
@@ -397,7 +397,7 @@ export function AdminPanelView({ onExit }) {
                 <div className="glass-card admin-kpi-card">
                   <div className="admin-kpi-head">
                     <span className="bento-icon-box success">
-                      <Icon icon="fluent-emoji:briefcase" width="20" height="20" />
+                      <Icon icon="flat-color-icons:briefcase" width="20" height="20" />
                     </span>
                     <span className="admin-kpi-delta">
                       {t('admin.today_plus', { count: stats.newVacancies24h || 0 })}
@@ -410,7 +410,7 @@ export function AdminPanelView({ onExit }) {
                 <div className="glass-card admin-kpi-card">
                   <div className="admin-kpi-head">
                     <span className="bento-icon-box">
-                      <Icon icon="fluent-emoji:envelope" width="20" height="20" />
+                      <Icon icon="flat-color-icons:sms" width="20" height="20" />
                     </span>
                     <span className="admin-kpi-delta">
                       {t('admin.today_plus', { count: stats.newApplications24h || 0 })}
@@ -423,7 +423,7 @@ export function AdminPanelView({ onExit }) {
                 <div className="glass-card admin-kpi-card">
                   <div className="admin-kpi-head">
                     <span className="bento-icon-box success">
-                      <Icon icon="fluent-emoji:page-facing-up" width="20" height="20" />
+                      <Icon icon="flat-color-icons:document" width="20" height="20" />
                     </span>
                   </div>
                   <div className="admin-kpi-val">{stats.activeResumes || 0}</div>

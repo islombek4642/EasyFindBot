@@ -49,7 +49,7 @@ export function ResumeCard({
     '';
 
   if (compact) {
-    const catIcon = CATEGORY_ICON_MAP[category] || 'fluent-emoji:busts-in-silhouette';
+    const catIcon = CATEGORY_ICON_MAP[category] || 'flat-color-icons:manager';
     return (
       <div className={`glass-card card-compact ${className}`} onClick={onClick}>
         <div className="card-compact-top">
@@ -78,7 +78,7 @@ export function ResumeCard({
 
         <div className="card-compact-footer">
           <span className="card-compact-region">
-            <Icon icon="fluent-emoji:round-pushpin" width="13" height="13" />
+            <Icon icon="flat-color-icons:globe" width="13" height="13" />
             <span>{t(`regions.${region}`) || region}</span>
           </span>
         </div>

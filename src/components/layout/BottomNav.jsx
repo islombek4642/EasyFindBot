@@ -100,28 +100,28 @@ export function BottomNav({ activeTab, onTabChange }) {
     {
       key: ROUTES.VACANCIES,
       label: t('nav.vacancies'),
-      icon: 'fluent-emoji:briefcase',
-      iconOutline: 'fluent-emoji:briefcase',
+      icon: 'flat-color-icons:briefcase',
+      iconOutline: 'flat-color-icons:briefcase',
     },
     {
       key: ROUTES.POST_JOB,
       label: t('nav.post_job'),
-      icon: 'fluent-emoji:plus',
-      iconOutline: 'fluent-emoji:plus',
+      icon: 'flat-color-icons:plus',
+      iconOutline: 'flat-color-icons:plus',
     },
     {
       key: ROUTES.RESUMES,
       label: t('nav.resumes'),
-      icon: 'fluent-emoji:busts-in-silhouette',
-      iconOutline: 'fluent-emoji:busts-in-silhouette',
+      icon: 'flat-color-icons:conference-call',
+      iconOutline: 'flat-color-icons:conference-call',
     },
     ...(isAdmin
       ? [
           {
             key: ROUTES.ADMIN,
             label: t('nav.admin'),
-            icon: 'fluent-emoji:shield',
-            iconOutline: 'fluent-emoji:shield',
+            icon: 'flat-color-icons:privacy',
+            iconOutline: 'flat-color-icons:privacy',
           },
         ]
       : []),

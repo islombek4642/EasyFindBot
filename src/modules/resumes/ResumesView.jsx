@@ -117,7 +117,7 @@ export function ResumesView() {
       {/* Top Banner to Create/Edit Resume */}
       <div className="glass-card resume-cta-banner">
         <div className="resume-cta-left">
-          <Icon icon="fluent-emoji:memo" width="24" height="24" className="resume-cta-icon" />
+          <Icon icon="flat-color-icons:document" width="24" height="24" className="resume-cta-icon" />
           <div className="resume-cta-title">
             {resume ? t('resumes.edit_btn') : t('resumes.create_btn')}
           </div>
@@ -194,7 +194,7 @@ export function ResumesView() {
           className={`chip-btn ${selectedCategory === 'all' ? 'active' : ''}`}
           onClick={() => setSelectedCategory('all')}
         >
-          <Icon icon="fluent-emoji:sparkles" width="15" height="15" />
+          <Icon icon="flat-color-icons:list" width="15" height="15" />
           {t('categories.all')}
         </button>
         {CATEGORIES.map((cat) => {

@@ -69,9 +69,9 @@ export function AppHeader({ onSwitchRole }) {
             title={t('profile.switch_role')}
           >
             <Icon
-              icon={isEmployer ? 'fluent-emoji:briefcase' : 'fluent-emoji:busts-in-silhouette'}
-              width="14"
-              height="14"
+              icon={isEmployer ? 'flat-color-icons:department' : 'flat-color-icons:manager'}
+              width="15"
+              height="15"
             />
             <span className="role-badge-text">
               {isEmployer
