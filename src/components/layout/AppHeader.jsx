@@ -15,18 +15,9 @@ const LANG_FLAGS = {
   en: 'circle-flags:us',
 };
 
-export function AppHeader({ onSwitchRole }) {
-  const { role, switchRole, updateLanguage } = useAuth();
+export function AppHeader() {
+  const { updateLanguage } = useAuth();
   const { lang, setLang, t } = useTranslation();
-
-  const handleRoleToggle = () => {
-    if (onSwitchRole) {
-      onSwitchRole();
-      return;
-    }
-    const nextRole = role === 'employer' ? 'seeker' : 'employer';
-    switchRole(nextRole);
-  };
 
   const cycleLanguage = () => {
     const langs = ['uz', 'ru', 'en'];
@@ -39,7 +30,6 @@ export function AppHeader({ onSwitchRole }) {
     }
   };
 
-  const isEmployer = role === 'employer';
   const currentFlag = LANG_FLAGS[lang] || 'circle-flags:uz';
 
   return (
@@ -62,26 +52,6 @@ export function AppHeader({ onSwitchRole }) {
         </div>
 
         <div className="header-control-pill">
-          <button
-            type="button"
-            className="role-badge-btn"
-            onClick={handleRoleToggle}
-            title={t('profile.switch_role')}
-          >
-            <Icon
-              icon={isEmployer ? 'solar:buildings-bold' : 'solar:user-bold'}
-              width="14"
-              height="14"
-            />
-            <span className="role-badge-text">
-              {isEmployer
-                ? (t('profile.role_employer_short') || t('profile.role_employer'))
-                : (t('profile.role_seeker_short') || t('profile.role_seeker'))}
-            </span>
-          </button>
-
-          <span className="header-pill-divider" />
-
           <button
             type="button"
             className="lang-btn"
