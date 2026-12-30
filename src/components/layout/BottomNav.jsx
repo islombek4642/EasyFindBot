@@ -2,16 +2,19 @@
  * EasyFindBot — Floating Bottom Navigation Chrome
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { Icon } from '@iconify/react';
 import { ROUTES } from '../../constants/routes.js';
 import { useTranslation } from '../../locales/index.jsx';
 import { useAuth } from '../../hooks/useAuth.js';
 
 export function BottomNav({ activeTab, onTabChange }) {
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
   const { user, isAdmin } = useAuth();
   const [isKeyboardOpen, setIsKeyboardOpen] = useState(false);
+  const trackRef = useRef(null);
+  const btnRefs = useRef({});
+  const [gliderStyle, setGliderStyle] = useState({ x: 0, w: 0 });
 
   useEffect(() => {
     // Record baseline height when keyboard is closed
@@ -130,6 +133,22 @@ export function BottomNav({ activeTab, onTabChange }) {
   const activeDockIdx = dockTabs.findIndex((tab) => tab.key === activeTab);
   const isProfileActive = activeTab === ROUTES.PROFILE;
 
+  useLayoutEffect(() => {
+    const updateGlider = () => {
+      const btn = btnRefs.current[activeTab];
+      if (btn) {
+        setGliderStyle({ x: btn.offsetLeft, w: btn.offsetWidth });
+      }
+    };
+    updateGlider();
+    const timer = setTimeout(updateGlider, 340);
+    window.addEventListener('resize', updateGlider);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('resize', updateGlider);
+    };
+  }, [activeTab, isAdmin, lang]);
+
   const handleTabClick = (key) => {
     if (activeTab === key) return;
     if (typeof window !== 'undefined' && window.Telegram?.WebApp?.HapticFeedback) {
@@ -146,18 +165,20 @@ export function BottomNav({ activeTab, onTabChange }) {
     <nav className={`floating-bottom-nav ${isKeyboardOpen ? 'keyboard-hidden' : ''}`}>
       <div className="nav-pill-dock">
         <div
+          ref={trackRef}
           className="nav-track"
           style={{
-            '--tab-count': dockTabs.length,
-            '--active-idx': activeDockIdx >= 0 ? activeDockIdx : 0,
+            '--glider-x': `${gliderStyle.x}px`,
+            '--glider-w': `${gliderStyle.w}px`,
           }}
         >
-          <span className={`nav-glider ${activeDockIdx < 0 ? 'hidden' : ''}`} />
+          <span className={`nav-glider ${activeDockIdx < 0 || !gliderStyle.w ? 'hidden' : ''}`} />
           {dockTabs.map((tab) => {
             const isActive = activeTab === tab.key;
             return (
               <button
                 key={tab.key}
+                ref={(el) => { btnRefs.current[tab.key] = el; }}
                 type="button"
                 className={`nav-tab-btn ${isActive ? 'active' : ''}`}
                 onClick={() => handleTabClick(tab.key)}

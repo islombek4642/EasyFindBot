@@ -59,7 +59,13 @@ export function Modal({
     if (!isOpen) return;
 
     activeModalCount += 1;
-    document.body.style.overflow = 'hidden';
+    if (activeModalCount === 1) {
+      const sbWidth = window.innerWidth - document.documentElement.clientWidth;
+      if (sbWidth > 0) {
+        document.body.style.paddingRight = `${sbWidth}px`;
+      }
+      document.body.style.overflow = 'hidden';
+    }
 
     const handleKeyDown = (e) => {
       if (e.key === 'Escape' && onClose) {
@@ -89,6 +95,7 @@ export function Modal({
       activeModalCount = Math.max(0, activeModalCount - 1);
       if (activeModalCount === 0) {
         document.body.style.overflow = '';
+        document.body.style.paddingRight = '';
         if (backBtn) {
           try {
             backBtn.hide();

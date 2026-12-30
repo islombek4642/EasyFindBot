@@ -3,7 +3,7 @@
  * Restricted to authorized administrators (SuperAdmin: 8756078762).
  */
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react';
 import { Icon } from '@iconify/react';
 import { api } from '../../services/api.js';
 import { useAuth } from '../../hooks/useAuth.js';
@@ -112,6 +112,8 @@ export function AdminPanelView({ onExit }) {
 
   const [activeSubTab, setActiveSubTab] = useState(ADMIN_TABS.STATS);
   const [loading, setLoading] = useState(true);
+  const adminBtnRefs = useRef({});
+  const [adminGlider, setAdminGlider] = useState({ x: 0, w: 0 });
 
   // Dashboard state
   const [dashboard, setDashboard] = useState(null);
@@ -360,6 +362,22 @@ export function AdminPanelView({ onExit }) {
       : []),
     { key: 'exit', label: t('admin.tab_exit'), icon: 'solar:logout-2-bold' },
   ];
+
+  useLayoutEffect(() => {
+    const updateGlider = () => {
+      const btn = adminBtnRefs.current[activeSubTab];
+      if (btn) {
+        setAdminGlider({ x: btn.offsetLeft, w: btn.offsetWidth });
+      }
+    };
+    updateGlider();
+    const timer = setTimeout(updateGlider, 340);
+    window.addEventListener('resize', updateGlider);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('resize', updateGlider);
+    };
+  }, [activeSubTab, isSuperAdmin]);
 
   return (
     <div className="page-content">
@@ -895,16 +913,17 @@ export function AdminPanelView({ onExit }) {
           <div
             className="nav-track"
             style={{
-              '--tab-count': adminTabs.length,
-              '--active-idx': Math.max(0, adminTabs.findIndex((tb) => tb.key === activeSubTab)),
+              '--glider-x': `${adminGlider.x}px`,
+              '--glider-w': `${adminGlider.w}px`,
             }}
           >
-            <span className="nav-glider" />
+            <span className={`nav-glider ${!adminGlider.w ? 'hidden' : ''}`} />
             {adminTabs.map((tab) => {
               const isActive = activeSubTab === tab.key;
               return (
                 <button
                   key={tab.key}
+                  ref={(el) => { adminBtnRefs.current[tab.key] = el; }}
                   type="button"
                   className={`nav-tab-btn ${isActive ? 'active' : ''}`}
                   onClick={() => {
