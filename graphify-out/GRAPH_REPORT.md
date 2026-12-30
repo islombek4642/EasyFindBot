@@ -1,22 +1,22 @@
 # Graph Report - EasyFindBot  (2026-12-30)
 
 ## Corpus Check
-- 381 files · ~601,843 words
+- 381 files · ~602,296 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 96 file(s) not represented in the graph (top: .ttf 54, .csv 37, .zip 1)
 
 ## Summary
-- 3138 nodes · 4266 edges · 308 communities (188 shown, 120 thin omitted)
+- 3140 nodes · 4272 edges · 317 communities (195 shown, 122 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 191 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `eb678a88`
+- Built from commit: `708b7a25`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- _select_palette_for_mode
+- format_ascii_box
 - callback_query.js
 - validate_data.py
 - EasyFindBot — To'liq Loyiha Texnik Auditi va Aniqlangan Buglar Ro'yxati
@@ -25,13 +25,13 @@
 - Subagent-Driven Development
 - Testing Skills With Subagents
 - core.py
-- design_system.py
+- persist_design_system
 - Test-Driven Development (TDD)
 - search
 - server.cjs
 - Model Queries
 - Driver Adapters
-- Select
+- Input
 - EasyFindBot — Bugfixes, Architecture Cleanup & UI/UX Refinement Design Spec
 - Upgrade to Prisma ORM 7
 - BM25
@@ -59,8 +59,8 @@
 - Telegram Serverless (`tgcloud`) Development Skill
 - Session diagnosis: <session-id>
 - prisma migrate dev
-- .generate
-- common/index.js
+- Prisma ORM 7 CLI reference
+- detect_domain
 - prisma db seed
 - Environment Variables
 - UI/UX Pro Max - Design Intelligence
@@ -75,11 +75,11 @@
 - Code Review Reception
 - React Composition Patterns
 - Testing CLAUDE.md Skills Documentation
-- index.jsx
+- common/index.js
 - Schema Changes
 - Root Cause Tracing
 - Systematic Debugging
-- read_rows
+- .generate
 - 5. Re-render Optimization
 - Persuasion Principles for Skill Design
 - EasyFindBot — Telegram Serverless Job Board & Talent Platform
@@ -131,7 +131,7 @@
 - canvas-design/SKILL.md
 - prisma format
 - prisma migrate resolve
-- prisma validate
+- parse_decision_rules
 - decision-stay-or-migrate
 - migrations-mapping
 - schema-contract-mapping
@@ -160,7 +160,7 @@
 - SDK and API Automation
 - client-api-mapping
 - Prisma MongoDB Upgrade Path
-- Critical Rules
+- codex-tools.md
 - render-graphs.js
 - test_design_system_mode.py
 - stop-server.sh
@@ -181,7 +181,7 @@
 - Prisma Client Setup
 - CatalogSummaryLineEndingsTest
 - split_values
-- TestGeneratedCatalogContract
+- read_rows
 - using-superpowers/SKILL.md
 - Sections
 - React Best Practices
@@ -204,7 +204,7 @@
 - GitHub issues
 - AI safety checkpoint for destructive commands
 - 4. Serverless RPC Endpoints (`tgcloud/endpoints/`)
-- test_core.py
+- design_system.py
 - Pi Tool Mapping
 - async-cheap-condition-before-await.md
 - Prefer Statically Analyzable Paths
@@ -305,6 +305,15 @@
 - TestFixtureValidation
 - tgcloud/lib/constants/roles.js
 - tgcloud/lib/constants/salaryTypes.js
+- Fix Profile Telegram Data Sync, Auth Security, and Schema Mismatches Implementation Plan
+- VacanciesView.jsx
+- Gemini CLI Tool Mapping
+- REFACTOR Phase: Close Loopholes (Stay Green)
+- Muse Tool Mapping
+- TestMetricMath
+- TestTextLayoutDataContracts
+- VERIFY GREEN: Pressure Testing
+- Example: TDD Skill Bulletproofing
 
 ## God Nodes (most connected - your core abstractions)
 1. `search()` - 47 edges
@@ -333,15 +342,19 @@
 ## Import Cycles
 - None detected.
 
-## Communities (308 total, 120 thin omitted)
+## Communities (317 total, 122 thin omitted)
+
+### Community 0 - "format_ascii_box"
+Cohesion: 0.10
+Nodes (11): ansi_ljust(), format_ascii_box(), add_wrapped(), wrap_text(), format_markdown(), generate_design_system(), hex_to_ansi(), _mode_support_labels() (+3 more)
 
 ### Community 1 - "callback_query.js"
 Cohesion: 0.07
 Nodes (64): EasyFindBot Implementation Plan, Global Constraints, Review Focus, Task 1: Project Scaffolding & Configuration, Task 2: Telegram Serverless Database Schema & Shared Library, Task 3: Bot Update Handlers, Task 4: Mini App Serverless RPC Endpoints, Task 8: Verification, Documentation & Remote Push (+56 more)
 
 ### Community 2 - "validate_data.py"
-Cohesion: 0.07
-Nodes (43): read_rows(), TestAccessibilityGuidance, TestChartsTypographyAndIcons, TestCurrentReactGuidance, TestSemanticColors, _catalog_date(), _check_app_interface_contract(), _check_catalog_contract() (+35 more)
+Cohesion: 0.05
+Nodes (55): Command, Common Errors, Examples, Options, prisma validate, Use in CI, Validate default schema, Validate specific schema (+47 more)
 
 ### Community 3 - "EasyFindBot — To'liq Loyiha Texnik Auditi va Aniqlangan Buglar Ro'yxati"
 Cohesion: 0.08
@@ -352,24 +365,24 @@ Cohesion: 0.17
 Nodes (11): EasyFindBot — Bugfixes & Architecture Refinement Implementation Plan, Global Constraints, Review Focus, Task 1: Clean Up Stale Root Backend Duplicates, Task 2: Backend Bot Rate-Limit & Localization Polish, Task 3: Serverless RPC Endpoints Pagination, Search & Security Fixes, Task 4: Frontend Discovery, Search & Pagination Wiring, Task 5: Candidate Name & i18n Normalization in Resumes (+3 more)
 
 ### Community 5 - "search_stack"
-Cohesion: 0.06
-Nodes (11): _exact_stack_identifier(), _project_row(), search_stack(), _rows(), TestNativeDesktopStackFreshness, read_rows(), read_rows(), TestTextLayoutDataContracts (+3 more)
+Cohesion: 0.10
+Nodes (7): _exact_stack_identifier(), search_stack(), _valid_max_results(), _rows(), TestNativeDesktopStackFreshness, _rows(), TestWebStackFreshness
 
 ### Community 6 - "Subagent-Driven Development"
 Cohesion: 0.04
 Nodes (39): 1. Take the task, 2. Work the steps, 3. The completion contract, 4. Complete the task, Common Rationalizations, Example Workflow, Executing Plans, Final Review (+31 more)
 
 ### Community 7 - "Testing Skills With Subagents"
-Cohesion: 0.04
-Nodes (41): Codex App Finishing, Environment Detection, Model routing on spawns, Subagent dispatch requires multi-agent support, Waiting on children, Additional Gemini CLI tools, Gemini CLI Tool Mapping, Instructions file (+33 more)
+Cohesion: 0.15
+Nodes (13): Common Mistakes (Same as TDD), GREEN Phase: Write Minimal Skill (Make It Pass), Meta-Testing (When GREEN Isn't Working), Overview, Quick Reference (TDD Cycle), Real-World Impact, RED Phase: Baseline Testing (Watch It Fail), TDD Mapping for Skill Testing (+5 more)
 
 ### Community 8 - "core.py"
 Cohesion: 0.08
-Nodes (21): _contains_phrase(), _domain_keywords(), _exact_match_diagnostic(), _exact_row_identity(), _file_signature(), _legacy_successor_guidance(), _load_csv(), _load_csv_snapshot() (+13 more)
+Nodes (22): _contains_phrase(), _domain_keywords(), _exact_match_diagnostic(), _exact_row_identity(), _file_signature(), _get_bm25(), _legacy_successor_guidance(), _load_csv() (+14 more)
 
-### Community 9 - "design_system.py"
-Cohesion: 0.06
-Nodes (16): _button_outline_text_color(), _contrast_ratio(), _derive_dark_palette(), _detect_page_type(), format_master_md(), format_page_override_md(), generate_design_system(), _generate_intelligent_overrides() (+8 more)
+### Community 9 - "persist_design_system"
+Cohesion: 0.20
+Nodes (5): _detect_page_type(), format_page_override_md(), _generate_intelligent_overrides(), persist_design_system(), safe_slug()
 
 ### Community 10 - "Test-Driven Development (TDD)"
 Cohesion: 0.06
@@ -377,7 +390,7 @@ Nodes (29): Common Rationalizations, Debugging Integration, Example: Bug Fix, Fi
 
 ### Community 11 - "search"
 Cohesion: 0.09
-Nodes (10): search(), _style_search_destination(), _valid_max_results(), TestSearchDomains, TestStyleTaxonomy, Instructions file, Muse Tool Mapping, Skill invocation (+2 more)
+Nodes (7): _project_row(), search(), _style_search_destination(), TestDiagnosticsContracts, TestSearchDomains, TestStyleTaxonomy, TestTextLayoutRetrieval
 
 ### Community 12 - "server.cjs"
 Cohesion: 0.08
@@ -391,21 +404,21 @@ Nodes (27): aggregate, Aggregation Operations, Atomic operations, count, create,
 Cohesion: 0.07
 Nodes (27): Accept self-signed certificates, After (v7), Available Adapters, Before (v6), Configuration, Connection Pool Configuration, Driver Adapters, Installation (+19 more)
 
-### Community 15 - "Select"
-Cohesion: 0.13
-Nodes (21): Buttons inside inputs use InputGroup + InputGroupAddon, Contents, Field validation and disabled states, FieldSet + FieldLegend for grouping related fields, Forms & Inputs, Forms use FieldGroup + Field, InputGroup requires InputGroupInput/InputGroupTextarea, Option sets (2–7 choices) use ToggleGroup (+13 more)
+### Community 15 - "Input"
+Cohesion: 0.14
+Nodes (17): Buttons inside inputs use InputGroup + InputGroupAddon, Contents, Field validation and disabled states, FieldSet + FieldLegend for grouping related fields, Forms & Inputs, Forms use FieldGroup + Field, InputGroup requires InputGroupInput/InputGroupTextarea, Option sets (2–7 choices) use ToggleGroup (+9 more)
 
 ### Community 16 - "EasyFindBot — Bugfixes, Architecture Cleanup & UI/UX Refinement Design Spec"
-Cohesion: 0.20
-Nodes (9): 2.1 Stale Root Duplication Removal, 2. Architecture & File System Cleanup, 5.1 Vacancies Discovery & Search Integration (`src/modules/vacancies/VacanciesView.jsx`), 5.2 Resume Display & Candidate Name Normalization (`src/components/common/ResumeCard.jsx`, `src/modules/resumes/ResumeDetailModal.jsx`), 5.3 Post Job Confirmation Flow (`src/modules/post-job/PostJobWizard.jsx`, `src/App.jsx`), 5.4 Subscriptions Active State Accuracy (`src/modules/profile/SubscriptionsModal.jsx`), 5.5 Mobile Sheet Gesture & Touch Scroll Conflict (`src/components/common/Modal.jsx`), 5. Frontend & UI/UX Components (`src/`) (+1 more)
+Cohesion: 0.17
+Nodes (11): 1. Executive Summary & Objective, 2.1 Stale Root Duplication Removal, 2. Architecture & File System Cleanup, 5.1 Vacancies Discovery & Search Integration (`src/modules/vacancies/VacanciesView.jsx`), 5.2 Resume Display & Candidate Name Normalization (`src/components/common/ResumeCard.jsx`, `src/modules/resumes/ResumeDetailModal.jsx`), 5.3 Post Job Confirmation Flow (`src/modules/post-job/PostJobWizard.jsx`, `src/App.jsx`), 5.4 Subscriptions Active State Accuracy (`src/modules/profile/SubscriptionsModal.jsx`), 5.5 Mobile Sheet Gesture & Touch Scroll Conflict (`src/components/common/Modal.jsx`) (+3 more)
 
 ### Community 17 - "Upgrade to Prisma ORM 7"
 Cohesion: 0.08
 Nodes (25): 1. Update package.json for ESM-first projects, 2. Update tsconfig.json, 3. Update schema.prisma, 4. Create prisma.config.ts, 5. Install a driver adapter (SQL providers only), 6. Update client instantiation, 7. Replace Prisma.validator with satisfies, 8. Run migrations and generate (+17 more)
 
 ### Community 18 - "BM25"
-Cohesion: 0.13
-Nodes (5): BM25, _get_bm25(), _suggest_identities(), TestBm25CoreBehavior, TestTokenizer
+Cohesion: 0.14
+Nodes (4): BM25, _suggest_identities(), TestBm25CoreBehavior, TestTokenizer
 
 ### Community 19 - "EasyFindBot — Telegram Serverless Job & Talent Platform Spec"
 Cohesion: 0.08
@@ -499,13 +512,9 @@ Nodes (18): 1. Problem statement (REQUIRED), 2. Triage verdict (REQUIRED), 3. En
 Cohesion: 0.11
 Nodes (18): After schema changes, Command, Common Patterns, Create and apply migration, Create without applying, Examples, Follow-up Commands, Full workflow (+10 more)
 
-### Community 43 - ".generate"
-Cohesion: 0.11
-Nodes (13): AI Safety Checkpoint, Boundary: Platform and Compute, Command Categories, Current Command Behavior, Current Prisma CLI Setup, Environment Variables, How to Use, New Configuration File (+5 more)
-
-### Community 44 - "common/index.js"
-Cohesion: 0.18
-Nodes (10): Pattern 4: Responsive Grid System, Task 5: Localization, Theme Engine & Design System, Task 6: Atomic Common UI Components & API Transport Layer, @iconify/react, react, ThemeToggle(), LANG_FLAGS, ThemeContext (+2 more)
+### Community 43 - "Prisma ORM 7 CLI reference"
+Cohesion: 0.15
+Nodes (12): AI Safety Checkpoint, Boundary: Platform and Compute, Command Categories, Current Command Behavior, Current Prisma CLI Setup, Environment Variables, How to Use, New Configuration File (+4 more)
 
 ### Community 45 - "prisma db seed"
 Cohesion: 0.11
@@ -520,12 +529,12 @@ Cohesion: 0.11
 Nodes (17): Before Delivering App UI, Example Workflow, If a search returns 0 results, Output Formats, Query Contract, Rule Categories by Priority, Running the search tool, Step 1: Analyze User Requirements (+9 more)
 
 ### Community 48 - "useTranslation"
-Cohesion: 0.31
-Nodes (24): 1. Separation of Concerns (SoC) — Strictly Enforced Across All Layers, Component Selection, Task 7: Mini App Feature Modules & Dashboards, 6.2. Mini App Deep Linking Routes (`src/hooks/useDeepLink.js`), Phase 4: React Mini App Frontend, 6. Verification & Acceptance Criteria, Bug 4.1: Nomzod Rezyumelarida Ism-Sharif Maydonining Mos Kelmasligi (`fullName` vs `user.firstName`), Badge() (+16 more)
+Cohesion: 0.30
+Nodes (25): 1. Separation of Concerns (SoC) — Strictly Enforced Across All Layers, Component Selection, Task 7: Mini App Feature Modules & Dashboards, Phase 4: React Mini App Frontend, Bug 4.1: Nomzod Rezyumelarida Ism-Sharif Maydonining Mos Kelmasligi (`fullName` vs `user.firstName`), Bug 5.5: Ichma-Ich Modal (Select Picker) Yopilganda Sahifa Scroll Lock'ining Buzilishi, Badge(), Button() (+17 more)
 
 ### Community 49 - "api.js"
-Cohesion: 0.17
-Nodes (16): Task 1: Robust Telegram User Profile Synchronization, applications, callServerless(), currentUser, getAppUserInfo(), handleMockCall(), isTelegramServerless(), normalizeApiResponse() (+8 more)
+Cohesion: 0.18
+Nodes (15): applications, callServerless(), currentUser, getAppUserInfo(), handleMockCall(), isTelegramServerless(), normalizeApiResponse(), resumes (+7 more)
 
 ### Community 50 - "prisma db pull"
 Cohesion: 0.12
@@ -563,9 +572,9 @@ Nodes (16): 1.1 Avoid Boolean Prop Proliferation, 1.2 Use Compound Components, 1
 Cohesion: 0.12
 Nodes (16): Documentation Variants to Test, Expected Results, Next Steps, NULL (Baseline - no skills doc), Scenario 1: Time Pressure + Confidence, Scenario 2: Sunk Cost + Works Already, Scenario 3: Authority + Speed Bias, Scenario 4: Familiarity + Efficiency (+8 more)
 
-### Community 59 - "index.jsx"
-Cohesion: 0.15
-Nodes (15): 3-Bosqich: Frontend Kontekst va Lokalizatsiya Iyerarxiyasini qayta qurish, 🔴 3-Muammo: Komponentlar ierarxiyasidagi xatolik (`src/main.jsx`), CATEGORIES, REGIONS, EMPLOYMENT_TYPES, SALARY_TYPES, AuthContext, AuthProvider() (+7 more)
+### Community 59 - "common/index.js"
+Cohesion: 0.16
+Nodes (12): @iconify/react, react, CATEGORY_ICON_MAP, CATEGORY_ICON_MAP, CATEGORIES, REGIONS, EMPLOYMENT_TYPES, SALARY_TYPES (+4 more)
 
 ### Community 60 - "Schema Changes"
 Cohesion: 0.12
@@ -578,10 +587,6 @@ Nodes (15): 1. Observe the Symptom, 2. Find Immediate Cause, 3. Ask: What Called
 ### Community 62 - "Systematic Debugging"
 Cohesion: 0.12
 Nodes (15): Common Rationalizations, Overview, Phase 1: Root Cause Investigation, Phase 2: Pattern Analysis, Phase 3: Hypothesis and Testing, Phase 4: Implementation, Quick Reference, Red Flags - STOP and Follow Process (+7 more)
-
-### Community 63 - "read_rows"
-Cohesion: 0.17
-Nodes (3): read_rows(), TestLandingAndStackContract, TestReasoningContract
 
 ### Community 64 - "5. Re-render Optimization"
 Cohesion: 0.12
@@ -632,8 +637,8 @@ Cohesion: 0.13
 Nodes (15): Code Examples, Common Rationalizations for Skipping Testing, Directory Structure, Discovery Workflow, Flowchart Usage, Match the Form to the Failure, Overview, Skill Creation Checklist (TDD Adapted) (+7 more)
 
 ### Community 77 - "App.jsx"
-Cohesion: 0.18
-Nodes (12): 1. Separation of Concerns (SoC) — Strictly Enforced Across All Layers, 2. Telegram Serverless Backend (`tgcloud/`), 3. Strict Reusable Design System & Frontend Architecture (`src/`), 4. Bot Handlers & Navigation, EasyFindBot — Agent Architectural Rules, react-dom, App(), AppHeader() (+4 more)
+Cohesion: 0.10
+Nodes (20): 1. Separation of Concerns (SoC) — Strictly Enforced Across All Layers, 2. Telegram Serverless Backend (`tgcloud/`), 3. Strict Reusable Design System & Frontend Architecture (`src/`), 4. Bot Handlers & Navigation, EasyFindBot — Agent Architectural Rules, Pattern 4: Responsive Grid System, Task 5: Localization, Theme Engine & Design System, Task 6: Atomic Common UI Components & API Transport Layer (+12 more)
 
 ### Community 78 - "Dispatching Parallel Agents"
 Cohesion: 0.14
@@ -783,9 +788,9 @@ Nodes (9): Behavior, Command, Examples, Format default schema, Format specific s
 Cohesion: 0.20
 Nodes (9): Command, Examples, Mark as Applied (Baselining), Mark as Rolled Back (Fixing Failures), Options, prisma migrate resolve, References, Use Cases (+1 more)
 
-### Community 115 - "prisma validate"
-Cohesion: 0.20
-Nodes (9): Command, Common Errors, Examples, Options, prisma validate, Use in CI, Validate default schema, Validate specific schema (+1 more)
+### Community 115 - "parse_decision_rules"
+Cohesion: 0.24
+Nodes (4): apply_decision_rules(), _object_without_duplicates(), parse_decision_rules(), _validate_action()
 
 ### Community 116 - "decision-stay-or-migrate"
 Cohesion: 0.20
@@ -899,17 +904,17 @@ Nodes (7): Bad, client-api-mapping, Good, Priority, References, The mapping, Why
 Cohesion: 0.25
 Nodes (8): Decision table, Hand-off rule, If staying on v6: hygiene (a deliberate stay, not neglect), Prisma MongoDB Upgrade Path, Reference files, The decision, up front, The version landscape, Verified against
 
-### Community 144 - "Critical Rules"
-Cohesion: 0.25
-Nodes (8): Chat & Messaging → [chat.md](./rules/chat.md), CLI, Component Structure → [composition.md](./rules/composition.md), Critical Rules, Forms & Inputs → [forms.md](./rules/forms.md), Icons → [icons.md](./rules/icons.md), Styling & Tailwind → [styling.md](./rules/styling.md), Use Components, Not Custom Markup → [composition.md](./rules/composition.md)
+### Community 144 - "codex-tools.md"
+Cohesion: 0.22
+Nodes (5): Codex App Finishing, Environment Detection, Model routing on spawns, Subagent dispatch requires multi-agent support, Waiting on children
 
 ### Community 145 - "render-graphs.js"
 Cohesion: 0.39
 Nodes (5): combineGraphs(), extractDotBlocks(), extractGraphBody(), main(), renderToSvg()
 
 ### Community 146 - "test_design_system_mode.py"
-Cohesion: 0.07
-Nodes (15): ansi_ljust(), _filter_anti_patterns_for_mode(), format_ascii_box(), add_wrapped(), wrap_text(), format_markdown(), hex_to_ansi(), _mode_support_labels() (+7 more)
+Cohesion: 0.08
+Nodes (12): _button_outline_text_color(), _contrast_ratio(), _derive_dark_palette(), _filter_anti_patterns_for_mode(), format_master_md(), _query_wants_dark(), _resolve_color_mode(), _select_palette_for_mode() (+4 more)
 
 ### Community 147 - "stop-server.sh"
 Cohesion: 0.52
@@ -967,6 +972,10 @@ Nodes (6): 1. Install dependencies, 2. Add generator block, 3. Generate Prisma C
 Cohesion: 0.47
 Nodes (3): split_values(), style_identities(), TestStyleIdentityContract
 
+### Community 166 - "read_rows"
+Cohesion: 0.23
+Nodes (3): read_rows(), TestGeneratedCatalogContract, TestLandingAndStackContract
+
 ### Community 167 - "using-superpowers/SKILL.md"
 Cohesion: 0.33
 Nodes (5): Platform Adaptation, Red Flags, Skill Priority, The Rule, User Instructions
@@ -993,7 +1002,7 @@ Nodes (5): brandMarkup(), escapeHtmlText(), renderBranding(), waitingPage(), wra
 
 ### Community 173 - "3. Aniqlangan Kritik Muammolar va Nuqsonlar (Root Causes)"
 Cohesion: 0.10
-Nodes (19): 🔴 10-Muammo: Deep Link havolalarida til konteksti yo'qligi, 1-Bosqich: Arxitekturaviy tozalash va Dublikatlarni bartaraf etish, 🔴 1-Muammo: Botdan WebApp ochilish URL manzillarida `lang` parametri yo'qligi, 1. Qisqa Xulosa (Executive Summary), 2-Bosqich: Bot va Backend tomonida Til parametrlarini to'g'rilash, 2. Ma'lumotlar Oqimi va Sinxronizatsiya Sxemasi, 🔴 2-Muammo: `TranslationProvider`ning faqat `localStorage`ga qotib qolganligi, 3. Aniqlangan Kritik Muammolar va Nuqsonlar (Root Causes) (+11 more)
+Nodes (23): 🔴 10-Muammo: Deep Link havolalarida til konteksti yo'qligi, 1-Bosqich: Arxitekturaviy tozalash va Dublikatlarni bartaraf etish, 🔴 1-Muammo: Botdan WebApp ochilish URL manzillarida `lang` parametri yo'qligi, 1. Qisqa Xulosa (Executive Summary), 2-Bosqich: Bot va Backend tomonida Til parametrlarini to'g'rilash, 2. Ma'lumotlar Oqimi va Sinxronizatsiya Sxemasi, 🔴 2-Muammo: `TranslationProvider`ning faqat `localStorage`ga qotib qolganligi, 3. Aniqlangan Kritik Muammolar va Nuqsonlar (Root Causes) (+15 more)
 
 ### Community 174 - "shadcn CLI Reference"
 Cohesion: 0.40
@@ -1051,9 +1060,9 @@ Nodes (3): AI safety checkpoint for destructive commands, Reference, Required wo
 Cohesion: 0.33
 Nodes (6): 4.1 Pagination Offset Resolution (`endpoints/getVacancies.js`, `endpoints/getResumes.js`), 4.2 End-to-End Server-Side Search (`endpoints/getVacancies.js`), 4.3 Employer Details Mapping Fix (`endpoints/getVacancyById.js`), 4.4 Admin Role Demotion Prevention (`endpoints/updateUser.js`), 4.5 Subscriptions Filtering (`endpoints/getSubscriptions.js`), 4. Serverless RPC Endpoints (`tgcloud/endpoints/`)
 
-### Community 189 - "test_core.py"
-Cohesion: 0.06
-Nodes (8): detect_domain(), _write_persisted_file(), TestDiagnosticsContracts, TestDomainDetection, TestMetricMath, resolve(), shipped_invocations(), SkillScriptPathsTest
+### Community 189 - "design_system.py"
+Cohesion: 0.10
+Nodes (4): _write_persisted_file(), format_output(), read_rows(), read_rows()
 
 ### Community 190 - "Pi Tool Mapping"
 Cohesion: 0.50
@@ -1087,25 +1096,53 @@ Nodes (4): Pattern, Reference, Skill Types, Technique
 Cohesion: 0.40
 Nodes (5): 1. Inspect the project, 2. Reuse or obtain a database, 3. Connect the application, 4. Configure the ORM and verify, Prisma Postgres setup
 
+### Community 308 - "Fix Profile Telegram Data Sync, Auth Security, and Schema Mismatches Implementation Plan"
+Cohesion: 0.22
+Nodes (8): Fix Profile Telegram Data Sync, Auth Security, and Schema Mismatches Implementation Plan, Global Constraints, Review Focus, Task 1: Robust Telegram User Profile Synchronization, Task 2: Fix API Property Mismatches & Response Normalization, Task 3: Resolve `company` vs `companyName` and `currency` vs `salaryCurrency`, Task 4: Fix `CreateResumeModal` and `ResumeCard` Array Skills Crash, Task 5: Secure Authentication & Final Verification
+
+### Community 309 - "VacanciesView.jsx"
+Cohesion: 0.47
+Nodes (5): 6.2. Mini App Deep Linking Routes (`src/hooks/useDeepLink.js`), AuthContext, useAuth(), VacanciesView(), VacancyDetailModal()
+
+### Community 310 - "Gemini CLI Tool Mapping"
+Cohesion: 0.29
+Nodes (7): Additional Gemini CLI tools, Gemini CLI Tool Mapping, Instructions file, Parallel dispatch, Personal skills directory, Prompt filling, Subagent support
+
+### Community 311 - "REFACTOR Phase: Close Loopholes (Stay Green)"
+Cohesion: 0.29
+Nodes (7): 1. Explicit Negation in Rules, 2. Entry in Rationalization Table, 3. Red Flag Entry, 4. Update description, Plugging Each Hole, Re-verify After Refactoring, REFACTOR Phase: Close Loopholes (Stay Green)
+
+### Community 312 - "Muse Tool Mapping"
+Cohesion: 0.33
+Nodes (5): Instructions file, Muse Tool Mapping, Skill invocation, Subagent dispatch, Task tracking
+
+### Community 315 - "VERIFY GREEN: Pressure Testing"
+Cohesion: 0.40
+Nodes (5): Key Elements of Good Scenarios, Pressure Types, Testing Setup, VERIFY GREEN: Pressure Testing, Writing Pressure Scenarios
+
+### Community 316 - "Example: TDD Skill Bulletproofing"
+Cohesion: 0.50
+Nodes (4): Example: TDD Skill Bulletproofing, Initial Test (Failed), Iteration 1 - Add Counter, Iteration 2 - Add Foundational Principle
+
 ## Knowledge Gaps
 - **2 isolated node(s):** `RFC-6455`, `@tgcloud/cli`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2036 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **120 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2038 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **122 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `search()` connect `search` to `validate_data.py`, `Commands`, `Review Focus`, `search_stack`, `._multi_domain_search`, `EasyFindBot — To'liq Loyiha Texnik Auditi va Aniqlangan Buglar Ro'yxati`, `core.py`, `design_system.py`, `.generate`, `BM25`, `test_core.py`?**
-  _High betweenness centrality (0.081) - this node is a cross-community bridge._
+- **Why does `search()` connect `search` to `validate_data.py`, `Commands`, `Review Focus`, `search_stack`, `._multi_domain_search`, `EasyFindBot — To'liq Loyiha Texnik Auditi va Aniqlangan Buglar Ro'yxati`, `core.py`, `persist_design_system`, `detect_domain`, `BM25`, `Muse Tool Mapping`, `design_system.py`, `.generate`?**
+  _High betweenness centrality (0.084) - this node is a cross-community bridge._
 - **Are the 4 inferred relationships involving `search()` (e.g. with ``search` — Search registries` and `Muse Tool Mapping`) actually correct?**
   _`search()` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `RFC-6455`, `@tgcloud/cli` to the rest of the system?**
   _2 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `callback_query.js` be split into smaller, more focused modules?**
-  _Cohesion score 0.06736025392347028 - nodes in this community are weakly interconnected._
-- **Why does `Task 3: Serverless RPC Endpoints Pagination, Search & Security Fixes` connect `Review Focus` to `search`?**
+- **Should `format_ascii_box` be split into smaller, more focused modules?**
+  _Cohesion score 0.09846153846153846 - nodes in this community are weakly interconnected._
+- **Why does `4. Frontend API Transport va Mock Qatlamidagi Xatolar (`src/services/`)` connect `EasyFindBot — To'liq Loyiha Texnik Auditi va Aniqlangan Buglar Ro'yxati` to `useTranslation`?**
   _High betweenness centrality (0.033) - this node is a cross-community bridge._
 - **Are the 8 inferred relationships involving `useTranslation()` (e.g. with `3. Frontend & Atomic Design System (`src/`)` and `3. Strict Reusable Design System & Frontend Architecture (`src/`)`) actually correct?**
   _`useTranslation()` has 8 INFERRED edges - model-reasoned connections that need verification._
-- **Should `validate_data.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.07115384615384615 - nodes in this community are weakly interconnected._
+- **Should `callback_query.js` be split into smaller, more focused modules?**
+  _Cohesion score 0.06736025392347028 - nodes in this community are weakly interconnected._

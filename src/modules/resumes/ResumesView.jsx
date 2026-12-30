@@ -36,6 +36,7 @@ export function ResumesView() {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedRegion, setSelectedRegion] = useState('all');
   const [showFilters, setShowFilters] = useState(false);
+  const [viewMode, setViewMode] = useState('grid');
 
   // Modal
   const [showCreateModal, setShowCreateModal] = useState(false);
@@ -143,6 +144,13 @@ export function ResumesView() {
           className="search-toolbar-input"
         />
         <Button
+          variant="secondary"
+          size="md"
+          icon={viewMode === 'grid' ? 'solar:list-bold' : 'solar:widget-2-bold'}
+          onClick={() => setViewMode((prev) => (prev === 'grid' ? 'list' : 'grid'))}
+          aria-label="Toggle layout"
+        />
+        <Button
           variant={showFilters ? 'primary' : 'secondary'}
           size="md"
           icon="solar:tuning-bold"
@@ -151,31 +159,33 @@ export function ResumesView() {
         />
       </div>
 
-      {/* Filters Drawer */}
-      {showFilters && (
-        <div className="glass-card filter-panel">
-          <Select
-            label={t('vacancies.filter_region')}
-            icon="solar:map-point-bold"
-            options={regionOptions}
-            value={selectedRegion}
-            onChange={(e) => setSelectedRegion(e.target.value)}
-          />
+      {/* Smooth Collapsible Filter Drawer */}
+      <div className={`filter-drawer-wrap ${showFilters ? 'open' : ''}`}>
+        <div className="filter-drawer-inner">
+          <div className="glass-card filter-panel">
+            <Select
+              label={t('vacancies.filter_region')}
+              icon="solar:map-point-bold"
+              options={regionOptions}
+              value={selectedRegion}
+              onChange={(e) => setSelectedRegion(e.target.value)}
+            />
 
-          <div className="filter-panel-actions">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => {
-                setSelectedRegion('all');
-                setSelectedCategory('all');
-              }}
-            >
-              {t('common.clear')}
-            </Button>
+            <div className="filter-panel-actions">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setSelectedRegion('all');
+                  setSelectedCategory('all');
+                }}
+              >
+                {t('common.clear')}
+              </Button>
+            </div>
           </div>
         </div>
-      )}
+      </div>
 
       {/* 1-Tap Category Chips */}
       <div className="chip-strip">
@@ -224,14 +234,17 @@ export function ResumesView() {
           }}
         />
       ) : (
-        <div className="feed-list">
-          {filteredResumes.map((res) => (
-            <ResumeCard
-              key={res.id}
-              resume={res}
-              onClick={() => setSelectedResume(res)}
-            />
-          ))}
+        <>
+          <div className={viewMode === 'grid' ? 'cards-grid-2col' : 'feed-list'}>
+            {filteredResumes.map((res) => (
+              <ResumeCard
+                key={res.id}
+                resume={res}
+                compact={viewMode === 'grid'}
+                onClick={() => setSelectedResume(res)}
+              />
+            ))}
+          </div>
 
           {hasMore && (
             <div className="load-more-wrap">
@@ -245,7 +258,7 @@ export function ResumesView() {
               </Button>
             </div>
           )}
-        </div>
+        </>
       )}
 
       {/* Create / Edit Resume Modal */}

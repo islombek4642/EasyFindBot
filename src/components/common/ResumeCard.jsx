@@ -6,6 +6,9 @@ import React from 'react';
 import { Icon } from '@iconify/react';
 import { useTranslation } from '../../locales/index.jsx';
 import { Badge } from './Badge.jsx';
+import { CATEGORIES } from '../../constants/categories.js';
+
+const CATEGORY_ICON_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.icon]));
 
 export function ResumeCard({
   resume,
@@ -13,6 +16,7 @@ export function ResumeCard({
   onActionClick = null,
   actionLabel = null,
   actionIcon = null,
+  compact = false,
   className = '',
 }) {
   const { t } = useTranslation();
@@ -43,6 +47,44 @@ export function ResumeCard({
     resume.candidateName ||
     (resume.user ? [resume.user.firstName, resume.user.lastName].filter(Boolean).join(' ') : '') ||
     '';
+
+  if (compact) {
+    const catIcon = CATEGORY_ICON_MAP[category] || 'solar:user-bold';
+    return (
+      <div className={`glass-card card-compact ${className}`} onClick={onClick}>
+        <div className="card-compact-top">
+          <span className="card-cat-icon">
+            <Icon icon={catIcon} width="17" height="17" />
+          </span>
+          <Badge variant="neutral">
+            {experienceYears} {t('common.experience_years')}
+          </Badge>
+        </div>
+
+        <div className="card-compact-body">
+          <h4 className="card-compact-title" title={title || candidateName}>
+            {title || candidateName || t('profile.role_seeker')}
+          </h4>
+          <span className="card-compact-sub">
+            {candidateName || t(`categories.${category}`) || category}
+          </span>
+        </div>
+
+        {expectedSalary && (
+          <div className="card-compact-salary">
+            {Number(expectedSalary) ? `${Number(expectedSalary).toLocaleString()} ${salaryCurrency}` : expectedSalary}
+          </div>
+        )}
+
+        <div className="card-compact-footer">
+          <span className="card-compact-region">
+            <Icon icon="solar:map-point-bold" width="12" height="12" />
+            <span>{t(`regions.${region}`) || region}</span>
+          </span>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={`glass-card resume-card ${className}`} onClick={onClick}>

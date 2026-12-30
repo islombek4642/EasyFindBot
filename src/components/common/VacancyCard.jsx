@@ -6,6 +6,9 @@ import React from 'react';
 import { Icon } from '@iconify/react';
 import { useTranslation } from '../../locales/index.jsx';
 import { Badge } from './Badge.jsx';
+import { CATEGORIES } from '../../constants/categories.js';
+
+const CATEGORY_ICON_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.icon]));
 
 export function VacancyCard({
   vacancy,
@@ -15,6 +18,7 @@ export function VacancyCard({
   onActionClick = null,
   actionLabel = null,
   actionIcon = null,
+  compact = false,
   className = '',
 }) {
   const { t } = useTranslation();
@@ -122,6 +126,66 @@ export function VacancyCard({
   };
 
   const isClosed = status === 'closed';
+  const catIcon = CATEGORY_ICON_MAP[category] || 'solar:suitcase-tag-bold';
+
+  const formatCompactSalary = () => {
+    if (salaryType === 'negotiable' || (!Number(salaryMin) && !Number(salaryMax))) {
+      return { text: t('salary_types.negotiable'), isNegotiable: true };
+    }
+    if (salaryType === 'fixed') {
+      return { text: `${Number(salaryMin || 0).toLocaleString()} ${displayCurrency}`, isNegotiable: false };
+    }
+    return {
+      text: `${Number(salaryMin || 0).toLocaleString()} - ${Number(salaryMax || 0).toLocaleString()} ${displayCurrency}`,
+      isNegotiable: false,
+    };
+  };
+
+  if (compact) {
+    const sal = formatCompactSalary();
+    return (
+      <div
+        className={`glass-card card-compact ${isClosed ? 'vacancy-card-closed' : ''} ${className}`}
+        onClick={onClick}
+      >
+        <div className="card-compact-top">
+          <span className="card-cat-icon">
+            <Icon icon={catIcon} width="17" height="17" />
+          </span>
+          {hasApplied && (
+            <Badge variant="primary" icon="solar:check-circle-bold">
+              {t('vacancies.applied_btn')}
+            </Badge>
+          )}
+          {!hasApplied && isClosed && (
+            <span className="card-compact-status-dot" style={{ background: 'var(--danger)' }} />
+          )}
+        </div>
+
+        <div className="card-compact-body">
+          <h4 className="card-compact-title" title={title}>{title}</h4>
+          <span className="card-compact-sub" title={displayCompany}>
+            {displayCompany}
+          </span>
+        </div>
+
+        <div className={`card-compact-salary ${sal.isNegotiable ? 'negotiable' : ''}`}>
+          {sal.text}
+        </div>
+
+        <div className="card-compact-footer">
+          <span className="card-compact-region">
+            <Icon icon="solar:map-point-bold" width="12" height="12" />
+            <span>{t(`regions.${region}`) || region}</span>
+          </span>
+          <span className="card-compact-views">
+            <Icon icon="solar:eye-bold" width="12" height="12" />
+            {viewsCount}
+          </span>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div

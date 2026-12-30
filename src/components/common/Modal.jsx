@@ -18,6 +18,8 @@ export function Modal({
   className = '',
   variant = 'bottom',
 }) {
+  const [shouldRender, setShouldRender] = useState(isOpen);
+  const [isVisible, setIsVisible] = useState(false);
   const [dragY, setDragY] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const startYRef = useRef(0);
@@ -25,12 +27,39 @@ export function Modal({
   const bodyRef = useRef(null);
 
   useEffect(() => {
+    let rafId1 = null;
+    let rafId2 = null;
+    let closeTimer = null;
+
+    if (isOpen) {
+      setShouldRender(true);
+      setDragY(0);
+      setIsDragging(false);
+      rafId1 = requestAnimationFrame(() => {
+        rafId2 = requestAnimationFrame(() => {
+          setIsVisible(true);
+        });
+      });
+    } else {
+      setIsVisible(false);
+      closeTimer = setTimeout(() => {
+        setShouldRender(false);
+        setDragY(0);
+      }, 340);
+    }
+
+    return () => {
+      if (rafId1) cancelAnimationFrame(rafId1);
+      if (rafId2) cancelAnimationFrame(rafId2);
+      if (closeTimer) clearTimeout(closeTimer);
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
     if (!isOpen) return;
 
     activeModalCount += 1;
     document.body.style.overflow = 'hidden';
-    setDragY(0);
-    setIsDragging(false);
 
     const handleKeyDown = (e) => {
       if (e.key === 'Escape' && onClose) {
@@ -69,7 +98,7 @@ export function Modal({
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
+  if (!shouldRender) return null;
 
   const handleBackdropClick = (e) => {
     if (e.target === e.currentTarget && onClose) {
@@ -121,7 +150,7 @@ export function Modal({
 
   const modalNode = (
     <div
-      className={`modal-backdrop open ${isCenter ? 'modal-centered' : ''}`}
+      className={`modal-backdrop ${isVisible ? 'open' : ''} ${isCenter ? 'modal-centered' : ''}`}
       onClick={handleBackdropClick}
     >
       <div

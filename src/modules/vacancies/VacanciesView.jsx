@@ -35,6 +35,7 @@ export function VacanciesView({ initialVacancyId = null, onClearInitialVacancyId
   const [selectedRegion, setSelectedRegion] = useState('all');
   const [salaryMin, setSalaryMin] = useState('');
   const [showFilters, setShowFilters] = useState(false);
+  const [viewMode, setViewMode] = useState('grid');
 
   // Detail Modal & Applied State
   const [activeVacancy, setActiveVacancy] = useState(null);
@@ -192,6 +193,13 @@ export function VacanciesView({ initialVacancyId = null, onClearInitialVacancyId
           className="search-toolbar-input"
         />
         <Button
+          variant="secondary"
+          size="md"
+          icon={viewMode === 'grid' ? 'solar:list-bold' : 'solar:widget-2-bold'}
+          onClick={() => setViewMode((prev) => (prev === 'grid' ? 'list' : 'grid'))}
+          aria-label="Toggle layout"
+        />
+        <Button
           variant={showFilters ? 'primary' : 'secondary'}
           size="md"
           icon="solar:tuning-bold"
@@ -200,42 +208,44 @@ export function VacanciesView({ initialVacancyId = null, onClearInitialVacancyId
         />
       </div>
 
-      {/* Filter Drawers / Options */}
-      {showFilters && (
-        <div className="glass-card filter-panel">
-          <Select
-            label={t('vacancies.filter_region')}
-            icon="solar:map-point-bold"
-            options={regionOptions}
-            value={selectedRegion}
-            onChange={(e) => setSelectedRegion(e.target.value)}
-          />
+      {/* Smooth Collapsible Filter Drawer */}
+      <div className={`filter-drawer-wrap ${showFilters ? 'open' : ''}`}>
+        <div className="filter-drawer-inner">
+          <div className="glass-card filter-panel">
+            <Select
+              label={t('vacancies.filter_region')}
+              icon="solar:map-point-bold"
+              options={regionOptions}
+              value={selectedRegion}
+              onChange={(e) => setSelectedRegion(e.target.value)}
+            />
 
-          <Input
-            label={t('vacancies.filter_salary_min')}
-            icon="solar:wallet-bold"
-            type="number"
-            inputMode="numeric"
-            placeholder="5000000"
-            value={salaryMin}
-            onChange={(e) => setSalaryMin(e.target.value)}
-          />
+            <Input
+              label={t('vacancies.filter_salary_min')}
+              icon="solar:wallet-bold"
+              type="number"
+              inputMode="numeric"
+              placeholder="5000000"
+              value={salaryMin}
+              onChange={(e) => setSalaryMin(e.target.value)}
+            />
 
-          <div className="filter-panel-actions">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => {
-                setSelectedRegion('all');
-                setSelectedCategory('all');
-                setSalaryMin('');
-              }}
-            >
-              {t('common.clear')}
-            </Button>
+            <div className="filter-panel-actions">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setSelectedRegion('all');
+                  setSelectedCategory('all');
+                  setSalaryMin('');
+                }}
+              >
+                {t('common.clear')}
+              </Button>
+            </div>
           </div>
         </div>
-      )}
+      </div>
 
       {/* 1-Tap Category Horizontal Chips */}
       <div className="chip-strip">
@@ -286,15 +296,18 @@ export function VacanciesView({ initialVacancyId = null, onClearInitialVacancyId
           }}
         />
       ) : (
-        <div className="feed-list">
-          {filteredVacancies.map((vac) => (
-            <VacancyCard
-              key={vac.id}
-              vacancy={vac}
-              hasApplied={appliedVacancyIds.has(vac.id)}
-              onClick={() => setActiveVacancy(vac)}
-            />
-          ))}
+        <>
+          <div className={viewMode === 'grid' ? 'cards-grid-2col' : 'feed-list'}>
+            {filteredVacancies.map((vac) => (
+              <VacancyCard
+                key={vac.id}
+                vacancy={vac}
+                compact={viewMode === 'grid'}
+                hasApplied={appliedVacancyIds.has(vac.id)}
+                onClick={() => setActiveVacancy(vac)}
+              />
+            ))}
+          </div>
 
           {hasMore && (
             <div className="load-more-wrap">
@@ -308,7 +321,7 @@ export function VacanciesView({ initialVacancyId = null, onClearInitialVacancyId
               </Button>
             </div>
           )}
-        </div>
+        </>
       )}
 
       {/* Vacancy Detail Modal */}

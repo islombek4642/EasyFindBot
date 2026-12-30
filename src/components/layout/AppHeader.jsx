@@ -61,7 +61,7 @@ export function AppHeader({ onSwitchRole }) {
           </div>
         </div>
 
-        <div className="header-actions">
+        <div className="header-control-pill">
           <button
             type="button"
             className="role-badge-btn"
@@ -80,6 +80,8 @@ export function AppHeader({ onSwitchRole }) {
             </span>
           </button>
 
+          <span className="header-pill-divider" />
+
           <button
             type="button"
             className="lang-btn"
@@ -89,12 +91,14 @@ export function AppHeader({ onSwitchRole }) {
           >
             <Icon
               icon={currentFlag}
-              width="16"
-              height="16"
+              width="15"
+              height="15"
               className="lang-flag-icon"
             />
             <span>{(lang || 'uz').toUpperCase()}</span>
           </button>
+
+          <span className="header-pill-divider" />
 
           <ThemeToggle />
         </div>
