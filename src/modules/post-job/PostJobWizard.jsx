@@ -2,7 +2,7 @@
  * EasyFindBot — 4-Step Job Posting Wizard
  */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Icon } from '@iconify/react';
 import { api } from '../../services/api.js';
 import { useTranslation } from '../../locales/index.jsx';
@@ -81,6 +81,34 @@ export function PostJobWizard({ onSuccess }) {
   const handleBack = () => {
     setStep((prev) => Math.max(1, prev - 1));
   };
+
+  // Sync Telegram native BackButton when on wizard step > 1
+  useEffect(() => {
+    const backBtn = typeof window !== 'undefined' ? window.Telegram?.WebApp?.BackButton : null;
+    if (!backBtn || submitted) return;
+
+    const onTgBack = () => {
+      setStep((prev) => Math.max(1, prev - 1));
+    };
+
+    if (step > 1) {
+      try {
+        backBtn.show();
+        backBtn.onClick(onTgBack);
+      } catch (e) {}
+    } else {
+      try {
+        backBtn.hide();
+      } catch (e) {}
+    }
+
+    return () => {
+      try {
+        backBtn.offClick(onTgBack);
+        if (step > 1) backBtn.hide();
+      } catch (e) {}
+    };
+  }, [step, submitted]);
 
   const handleSubmit = async () => {
     if (!validateStep(4)) return;

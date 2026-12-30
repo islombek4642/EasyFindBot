@@ -114,23 +114,11 @@ export function ResumesView() {
   return (
     <div className="page-content">
       {/* Top Banner to Create/Edit Resume */}
-      <div
-        className="glass-card"
-        style={{
-          padding: '14px 18px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          background: 'var(--accent-subtle)',
-          borderColor: 'var(--accent-primary)',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <Icon icon="solar:user-hand-up-bold" width="24" height="24" style={{ color: 'var(--accent-primary)' }} />
-          <div>
-            <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>
-              {resume ? t('resumes.edit_btn') : t('resumes.create_btn')}
-            </div>
+      <div className="glass-card resume-cta-banner">
+        <div className="resume-cta-left">
+          <Icon icon="solar:user-hand-up-bold" width="24" height="24" className="resume-cta-icon" />
+          <div className="resume-cta-title">
+            {resume ? t('resumes.edit_btn') : t('resumes.create_btn')}
           </div>
         </div>
         <Button
@@ -144,7 +132,7 @@ export function ResumesView() {
       </div>
 
       {/* Search & Filter Bar */}
-      <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+      <div className="search-toolbar">
         <Input
           placeholder={t('resumes.search_placeholder')}
           icon="solar:magnifer-linear"
@@ -152,7 +140,7 @@ export function ResumesView() {
           onChange={(e) => setSearchQuery(e.target.value)}
           rightIcon={searchQuery ? 'solar:close-circle-bold' : null}
           onRightIconClick={() => setSearchQuery('')}
-          style={{ flex: 1 }}
+          className="search-toolbar-input"
         />
         <Button
           variant={showFilters ? 'primary' : 'secondary'}
@@ -165,15 +153,7 @@ export function ResumesView() {
 
       {/* Filters Drawer */}
       {showFilters && (
-        <div
-          className="glass-card"
-          style={{
-            padding: '14px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '12px',
-          }}
-        >
+        <div className="glass-card filter-panel">
           <Select
             label={t('vacancies.filter_region')}
             icon="solar:map-point-bold"
@@ -182,7 +162,7 @@ export function ResumesView() {
             onChange={(e) => setSelectedRegion(e.target.value)}
           />
 
-          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
+          <div className="filter-panel-actions">
             <Button
               variant="ghost"
               size="sm"
@@ -197,21 +177,12 @@ export function ResumesView() {
         </div>
       )}
 
-      {/* Category Pills */}
-      <div
-        style={{
-          display: 'flex',
-          gap: '8px',
-          overflowX: 'auto',
-          paddingBottom: '4px',
-          scrollbarWidth: 'none',
-        }}
-      >
+      {/* 1-Tap Category Chips */}
+      <div className="chip-strip">
         <button
           type="button"
-          className={`badge-pill ${selectedCategory === 'all' ? 'badge-primary' : 'badge-neutral'}`}
+          className={`chip-btn ${selectedCategory === 'all' ? 'active' : ''}`}
           onClick={() => setSelectedCategory('all')}
-          style={{ cursor: 'pointer', border: 'none' }}
         >
           <Icon icon="solar:widget-bold" width="14" height="14" />
           {t('categories.all')}
@@ -222,9 +193,8 @@ export function ResumesView() {
             <button
               key={cat.id}
               type="button"
-              className={`badge-pill ${isSel ? 'badge-primary' : 'badge-neutral'}`}
+              className={`chip-btn ${isSel ? 'active' : ''}`}
               onClick={() => setSelectedCategory(cat.id)}
-              style={{ cursor: 'pointer', border: 'none' }}
             >
               <Icon icon={cat.icon} width="14" height="14" />
               {t(`categories.${cat.id}`) || cat.id}
@@ -254,7 +224,7 @@ export function ResumesView() {
           }}
         />
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+        <div className="feed-list">
           {filteredResumes.map((res) => (
             <ResumeCard
               key={res.id}
@@ -264,7 +234,7 @@ export function ResumesView() {
           ))}
 
           {hasMore && (
-            <div style={{ textAlign: 'center', marginTop: '8px' }}>
+            <div className="load-more-wrap">
               <Button
                 variant="secondary"
                 size="md"

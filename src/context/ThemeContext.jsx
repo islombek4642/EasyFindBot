@@ -35,14 +35,24 @@ export function ThemeProvider({ children }) {
 
   const applyTheme = useCallback((currentTheme) => {
     if (typeof document === 'undefined') return;
-    document.documentElement.setAttribute('data-theme', currentTheme);
+    const root = document.documentElement;
+    root.setAttribute('data-theme', currentTheme);
 
-    // Sync Telegram WebApp Chrome colors
+    // Sync Telegram WebApp Chrome & optional themeParams
     try {
       const tg = window.Telegram?.WebApp;
       if (tg) {
-        const bgHex = currentTheme === 'dark' ? '#0f172a' : '#f8fafc';
-        const headerHex = currentTheme === 'dark' ? '#0f172a' : '#ffffff';
+        const tp = tg.themeParams || {};
+        // Adapt subtle Telegram themeParams accents when available
+        if (tp.button_color) {
+          root.style.setProperty('--tg-accent-hint', tp.button_color);
+        }
+        const fallbackBg = currentTheme === 'dark' ? '#0B0C10' : '#F4F5F7';
+        const fallbackHeader = currentTheme === 'dark' ? '#12141B' : '#FFFFFF';
+        const bgHex = tp.bg_color && tp.bg_color.startsWith('#') ? tp.bg_color : fallbackBg;
+        const headerHex = tp.secondary_bg_color && tp.secondary_bg_color.startsWith('#')
+          ? tp.secondary_bg_color
+          : fallbackHeader;
         if (typeof tg.setHeaderColor === 'function') tg.setHeaderColor(headerHex);
         if (typeof tg.setBackgroundColor === 'function') tg.setBackgroundColor(bgHex);
       }

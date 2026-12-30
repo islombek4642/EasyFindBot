@@ -1,7 +1,7 @@
-# Graph Report - EasyFindBot  (2026-10-22)
+# Graph Report - EasyFindBot  (2026-12-30)
 
 ## Corpus Check
-- 381 files · ~602,337 words
+- 381 files · ~601,843 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 96 file(s) not represented in the graph (top: .ttf 54, .csv 37, .zip 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b19ddab9`
+- Built from commit: `eb678a88`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -1096,7 +1096,7 @@ Nodes (5): 1. Inspect the project, 2. Reuse or obtain a database, 3. Connect the
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `search()` connect `search` to `validate_data.py`, `Commands`, `Review Focus`, `search_stack`, `._multi_domain_search`, `EasyFindBot — To'liq Loyiha Texnik Auditi va Aniqlangan Buglar Ro'yxati`, `core.py`, `design_system.py`, `.generate`, `BM25`, `test_core.py`?**
-  _High betweenness centrality (0.082) - this node is a cross-community bridge._
+  _High betweenness centrality (0.081) - this node is a cross-community bridge._
 - **Are the 4 inferred relationships involving `search()` (e.g. with ``search` — Search registries` and `Muse Tool Mapping`) actually correct?**
   _`search()` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `RFC-6455`, `@tgcloud/cli` to the rest of the system?**
@@ -1104,7 +1104,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `callback_query.js` be split into smaller, more focused modules?**
   _Cohesion score 0.06736025392347028 - nodes in this community are weakly interconnected._
 - **Why does `Task 3: Serverless RPC Endpoints Pagination, Search & Security Fixes` connect `Review Focus` to `search`?**
-  _High betweenness centrality (0.034) - this node is a cross-community bridge._
+  _High betweenness centrality (0.033) - this node is a cross-community bridge._
 - **Are the 8 inferred relationships involving `useTranslation()` (e.g. with `3. Frontend & Atomic Design System (`src/`)` and `3. Strict Reusable Design System & Frontend Architecture (`src/`)`) actually correct?**
   _`useTranslation()` has 8 INFERRED edges - model-reasoned connections that need verification._
 - **Should `validate_data.py` be split into smaller, more focused modules?**

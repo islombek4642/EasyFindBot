@@ -181,7 +181,7 @@ export function VacanciesView({ initialVacancyId = null, onClearInitialVacancyId
   return (
     <div className="page-content">
       {/* Search & Filter Bar */}
-      <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+      <div className="search-toolbar">
         <Input
           placeholder={t('vacancies.search_placeholder')}
           icon="solar:magnifer-linear"
@@ -189,7 +189,7 @@ export function VacanciesView({ initialVacancyId = null, onClearInitialVacancyId
           onChange={(e) => setSearchQuery(e.target.value)}
           rightIcon={searchQuery ? 'solar:close-circle-bold' : null}
           onRightIconClick={() => setSearchQuery('')}
-          style={{ flex: 1 }}
+          className="search-toolbar-input"
         />
         <Button
           variant={showFilters ? 'primary' : 'secondary'}
@@ -202,15 +202,7 @@ export function VacanciesView({ initialVacancyId = null, onClearInitialVacancyId
 
       {/* Filter Drawers / Options */}
       {showFilters && (
-        <div
-          className="glass-card"
-          style={{
-            padding: '14px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '12px',
-          }}
-        >
+        <div className="glass-card filter-panel">
           <Select
             label={t('vacancies.filter_region')}
             icon="solar:map-point-bold"
@@ -223,12 +215,13 @@ export function VacanciesView({ initialVacancyId = null, onClearInitialVacancyId
             label={t('vacancies.filter_salary_min')}
             icon="solar:wallet-bold"
             type="number"
-            placeholder="Masalan: 5000000"
+            inputMode="numeric"
+            placeholder="5000000"
             value={salaryMin}
             onChange={(e) => setSalaryMin(e.target.value)}
           />
 
-          <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
+          <div className="filter-panel-actions">
             <Button
               variant="ghost"
               size="sm"
@@ -244,21 +237,12 @@ export function VacanciesView({ initialVacancyId = null, onClearInitialVacancyId
         </div>
       )}
 
-      {/* Category Horizontal Pills */}
-      <div
-        style={{
-          display: 'flex',
-          gap: '8px',
-          overflowX: 'auto',
-          paddingBottom: '4px',
-          scrollbarWidth: 'none',
-        }}
-      >
+      {/* 1-Tap Category Horizontal Chips */}
+      <div className="chip-strip">
         <button
           type="button"
-          className={`badge-pill ${selectedCategory === 'all' ? 'badge-primary' : 'badge-neutral'}`}
+          className={`chip-btn ${selectedCategory === 'all' ? 'active' : ''}`}
           onClick={() => setSelectedCategory('all')}
-          style={{ cursor: 'pointer', border: 'none' }}
         >
           <Icon icon="solar:widget-bold" width="14" height="14" />
           {t('categories.all')}
@@ -269,9 +253,8 @@ export function VacanciesView({ initialVacancyId = null, onClearInitialVacancyId
             <button
               key={cat.id}
               type="button"
-              className={`badge-pill ${isSel ? 'badge-primary' : 'badge-neutral'}`}
+              className={`chip-btn ${isSel ? 'active' : ''}`}
               onClick={() => setSelectedCategory(cat.id)}
-              style={{ cursor: 'pointer', border: 'none' }}
             >
               <Icon icon={cat.icon} width="14" height="14" />
               {t(`categories.${cat.id}`) || cat.id}
@@ -303,7 +286,7 @@ export function VacanciesView({ initialVacancyId = null, onClearInitialVacancyId
           }}
         />
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+        <div className="feed-list">
           {filteredVacancies.map((vac) => (
             <VacancyCard
               key={vac.id}
@@ -314,7 +297,7 @@ export function VacanciesView({ initialVacancyId = null, onClearInitialVacancyId
           ))}
 
           {hasMore && (
-            <div style={{ textAlign: 'center', marginTop: '8px' }}>
+            <div className="load-more-wrap">
               <Button
                 variant="secondary"
                 size="md"

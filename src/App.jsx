@@ -46,7 +46,7 @@ export function App() {
     <div className="app-container">
       <AppHeader />
 
-      <main style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+      <main className="app-main">
         {activeTab === ROUTES.VACANCIES && (
           <VacanciesView
             initialVacancyId={deepLinkVacancyId}

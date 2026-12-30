@@ -60,7 +60,7 @@ export function ResumeCard({
         </div>
 
         {expectedSalary && (
-          <div className="card-salary-box" style={{ fontSize: '0.95rem', flexShrink: 0 }}>
+          <div className="card-salary-box">
             {Number(expectedSalary) ? `${Number(expectedSalary).toLocaleString()} ${salaryCurrency}` : expectedSalary}
           </div>
         )}
@@ -76,16 +76,7 @@ export function ResumeCard({
       </div>
 
       {bio && (
-        <p
-          style={{
-            fontSize: '0.85rem',
-            lineHeight: 1.4,
-            display: '-webkit-box',
-            WebkitLineClamp: 2,
-            WebkitBoxOrient: 'vertical',
-            overflow: 'hidden',
-          }}
-        >
+        <p className="resume-bio-clamp">
           {bio}
         </p>
       )}

@@ -46,15 +46,18 @@ export function AppHeader({ onSwitchRole }) {
     <header className="app-header">
       <div className="header-inner">
         <div className="header-brand">
-          <div className="brand-icon-box" title="EasyFind Bot">
-            <img
-              src={botAvatar}
-              alt="EasyFind"
-              className="brand-avatar-img"
-              onError={(e) => {
-                e.target.style.display = 'none';
-              }}
-            />
+          <div className="header-brand-group">
+            <div className="brand-icon-box" title="EasyFind">
+              <img
+                src={botAvatar}
+                alt="EasyFind"
+                className="brand-avatar-img"
+                onError={(e) => {
+                  e.target.style.display = 'none';
+                }}
+              />
+            </div>
+            <span className="brand-title">EasyFind</span>
           </div>
         </div>
 
@@ -88,7 +91,7 @@ export function AppHeader({ onSwitchRole }) {
               icon={currentFlag}
               width="16"
               height="16"
-              style={{ borderRadius: '50%', flexShrink: 0 }}
+              className="lang-flag-icon"
             />
             <span>{(lang || 'uz').toUpperCase()}</span>
           </button>

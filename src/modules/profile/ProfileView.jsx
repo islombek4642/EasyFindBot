@@ -99,15 +99,7 @@ export function ProfileView({ initialModal = null, onClearInitialModal = null })
   return (
     <div className="page-content">
       {/* User Header Profile Card */}
-      <div
-        className="glass-card"
-        style={{
-          padding: '20px',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '16px',
-        }}
-      >
+      <div className="glass-card profile-hero-card">
         {loading && !user ? (
           <>
             <div
@@ -130,46 +122,22 @@ export function ProfileView({ initialModal = null, onClearInitialModal = null })
               <img
                 src={displayPhoto}
                 alt={displayName}
-                style={{
-                  width: '56px',
-                  height: '56px',
-                  borderRadius: 'var(--radius-full)',
-                  objectFit: 'cover',
-                  flexShrink: 0,
-                  boxShadow: 'var(--shadow-glow)',
-                }}
+                className="profile-avatar-img"
               />
             ) : (
-              <div
-                style={{
-                  width: '56px',
-                  height: '56px',
-                  borderRadius: 'var(--radius-full)',
-                  background: 'var(--accent-gradient)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#ffffff',
-                  fontSize: '1.4rem',
-                  fontWeight: 800,
-                  flexShrink: 0,
-                  boxShadow: 'var(--shadow-glow)',
-                }}
-              >
+              <div className="profile-avatar-fallback">
                 {displayName.charAt(0).toUpperCase()}
               </div>
             )}
 
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <h3 style={{ fontSize: '1.15rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                {displayName}
-              </h3>
+            <div className="profile-hero-info">
+              <h3 className="profile-hero-name">{displayName}</h3>
               {displayUsername && (
-                <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>
+                <div className="profile-hero-username">
                   @{displayUsername.replace(/^@/, '')}
                 </div>
               )}
-              <div style={{ marginTop: '6px' }}>
+              <div className="profile-hero-badge">
                 <Badge variant={isEmployer ? 'primary' : 'neutral'} icon={isEmployer ? 'solar:buildings-bold' : 'solar:user-bold'}>
                   {isEmployer ? t('profile.role_employer') : t('profile.role_seeker')}
                 </Badge>
@@ -180,37 +148,18 @@ export function ProfileView({ initialModal = null, onClearInitialModal = null })
       </div>
 
       {/* Role Switcher Segmented Card */}
-      <div
-        className="glass-card"
-        style={{
-          padding: '14px 16px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '12px',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span
-              style={{
-                width: '28px',
-                height: '28px',
-                borderRadius: 'var(--radius-sm)',
-                background: 'var(--accent-subtle)',
-                color: 'var(--accent-primary)',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
+      <div className="glass-card role-card">
+        <div className="role-card-header">
+          <div className="role-card-title-wrap">
+            <span className="role-card-icon">
               <Icon icon="solar:user-speak-rounded-bold" width="16" height="16" />
             </span>
-            <span style={{ fontWeight: 600, fontSize: '0.92rem', color: 'var(--text-primary)' }}>
+            <span className="role-card-title">
               {t('profile.switch_role')}
             </span>
           </div>
 
-          <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+          <span className="role-card-hint">
             {isEmployer ? t('profile.role_employer_short') : t('profile.role_seeker_short')}
           </span>
         </div>
@@ -251,105 +200,89 @@ export function ProfileView({ initialModal = null, onClearInitialModal = null })
         </div>
       </div>
 
-      {/* Role-Specific Actions */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-        {isEmployer ? (
+      {/* Role-Specific Bento Quick Actions */}
+      {isEmployer ? (
+        <div className="menu-list">
           <div
-            className="glass-card"
+            className="glass-card menu-row"
             onClick={() => setShowEmployerVacancies(true)}
-            style={{
-              padding: '16px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              cursor: 'pointer',
-            }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <Icon icon="solar:documents-minimalistic-bold" width="22" height="22" style={{ color: 'var(--accent-primary)' }} />
-              <span style={{ fontWeight: 600 }}>{t('profile.my_vacancies')}</span>
+            <div className="menu-row-left">
+              <Icon icon="solar:documents-minimalistic-bold" width="22" height="22" className="menu-row-icon" />
+              <span className="menu-row-label">{t('profile.my_vacancies')}</span>
             </div>
-            <Icon icon="solar:alt-arrow-right-linear" width="18" height="18" style={{ color: 'var(--text-muted)' }} />
+            <Icon icon="solar:alt-arrow-right-linear" width="18" height="18" className="menu-row-chevron" />
           </div>
-        ) : (
-          <>
-            <div
-              className="glass-card"
-              onClick={() => setShowSeekerApplications(true)}
-              style={{
-                padding: '16px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                cursor: 'pointer',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <Icon icon="solar:letter-opened-bold" width="22" height="22" style={{ color: 'var(--accent-primary)' }} />
-                <span style={{ fontWeight: 600 }}>{t('profile.my_applications')}</span>
-              </div>
-              <Icon icon="solar:alt-arrow-right-linear" width="18" height="18" style={{ color: 'var(--text-muted)' }} />
+        </div>
+      ) : (
+        <div className="bento-grid">
+          <button
+            type="button"
+            className="glass-card bento-tile bento-tile-clickable"
+            onClick={() => setShowSeekerApplications(true)}
+          >
+            <div className="bento-tile-top">
+              <span className="bento-icon-box">
+                <Icon icon="solar:letter-opened-bold" width="18" height="18" />
+              </span>
+              <Icon icon="solar:alt-arrow-right-linear" width="16" height="16" className="menu-row-chevron" />
             </div>
+            <span className="bento-label">{t('profile.my_applications')}</span>
+          </button>
 
-            <div
-              className="glass-card"
-              onClick={() => setShowResumeModal(true)}
-              style={{
-                padding: '16px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                cursor: 'pointer',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <Icon icon="solar:user-hand-up-bold" width="22" height="22" style={{ color: 'var(--accent-primary)' }} />
-                <span style={{ fontWeight: 600 }}>
-                  {resume ? t('resumes.edit_btn') : t('resumes.create_btn')}
-                </span>
-              </div>
-              <Icon icon="solar:alt-arrow-right-linear" width="18" height="18" style={{ color: 'var(--text-muted)' }} />
+          <button
+            type="button"
+            className="glass-card bento-tile bento-tile-clickable"
+            onClick={() => setShowResumeModal(true)}
+          >
+            <div className="bento-tile-top">
+              <span className="bento-icon-box success">
+                <Icon icon="solar:user-hand-up-bold" width="18" height="18" />
+              </span>
+              <Icon icon="solar:alt-arrow-right-linear" width="16" height="16" className="menu-row-chevron" />
             </div>
+            <span className="bento-label">
+              {resume ? t('resumes.edit_btn') : t('resumes.create_btn')}
+            </span>
+          </button>
 
-            <div
-              className="glass-card"
-              onClick={() => setShowSubscriptions(true)}
-              style={{
-                padding: '16px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                cursor: 'pointer',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <Icon icon="solar:bell-bing-bold" width="22" height="22" style={{ color: 'var(--accent-primary)' }} />
-                <span style={{ fontWeight: 600 }}>{t('profile.subscriptions')}</span>
-              </div>
-              <Icon icon="solar:alt-arrow-right-linear" width="18" height="18" style={{ color: 'var(--text-muted)' }} />
+          <button
+            type="button"
+            className="glass-card bento-tile bento-tile-clickable"
+            onClick={() => setShowSubscriptions(true)}
+          >
+            <div className="bento-tile-top">
+              <span className="bento-icon-box">
+                <Icon icon="solar:bell-bing-bold" width="18" height="18" />
+              </span>
+              <Icon icon="solar:alt-arrow-right-linear" width="16" height="16" className="menu-row-chevron" />
             </div>
-          </>
-        )}
-      </div>
+            <span className="bento-label">{t('profile.subscriptions')}</span>
+          </button>
+
+          <div className="glass-card bento-tile">
+            <div className="bento-tile-top">
+              <span className={`bento-icon-box ${resume ? 'success' : ''}`}>
+                <Icon icon={resume ? 'solar:check-circle-bold' : 'solar:document-text-bold'} width="18" height="18" />
+              </span>
+            </div>
+            <span className="bento-label">
+              {resume ? t('resumes.has_resume') : t('resumes.no_resume')}
+            </span>
+          </div>
+        </div>
+      )}
 
       {/* App Settings Card */}
-      <div
-        className="glass-card"
-        style={{
-          padding: '16px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '14px',
-        }}
-      >
-        <h4 style={{ fontSize: '0.92rem', color: 'var(--text-secondary)' }}>
+      <div className="glass-card settings-card">
+        <h4 className="settings-card-title">
           {t('profile.language')} & {t('profile.theme')}
         </h4>
 
         {/* Language Selection */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>{t('profile.language')}</span>
-          <div style={{ display: 'flex', gap: '8px' }}>
+        <div className="settings-row">
+          <span className="settings-row-label">{t('profile.language')}</span>
+          <div className="lang-pills-group">
             {[
               { code: 'uz', icon: 'circle-flags:uz', label: 'UZ' },
               { code: 'ru', icon: 'circle-flags:ru', label: 'RU' },
@@ -368,7 +301,7 @@ export function ProfileView({ initialModal = null, onClearInitialModal = null })
                   icon={item.icon}
                   width="18"
                   height="18"
-                  style={{ borderRadius: '50%', flexShrink: 0 }}
+                  className="lang-flag-icon"
                 />
                 <span>{item.label}</span>
               </button>
@@ -377,8 +310,8 @@ export function ProfileView({ initialModal = null, onClearInitialModal = null })
         </div>
 
         {/* Theme Toggle */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid var(--border-card)', paddingTop: '10px' }}>
-          <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>{t('profile.theme')}</span>
+        <div className="settings-row settings-row-divided">
+          <span className="settings-row-label">{t('profile.theme')}</span>
           <Button
             variant="secondary"
             size="sm"

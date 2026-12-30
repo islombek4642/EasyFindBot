@@ -25,21 +25,49 @@ export function Modal({
   const bodyRef = useRef(null);
 
   useEffect(() => {
-    if (isOpen) {
-      activeModalCount += 1;
-      document.body.style.overflow = 'hidden';
-      setDragY(0);
-      setIsDragging(false);
+    if (!isOpen) return;
+
+    activeModalCount += 1;
+    document.body.style.overflow = 'hidden';
+    setDragY(0);
+    setIsDragging(false);
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' && onClose) {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    const backBtn = typeof window !== 'undefined' ? window.Telegram?.WebApp?.BackButton : null;
+    const handleBack = () => {
+      if (onClose) onClose();
+    };
+    if (backBtn) {
+      try {
+        backBtn.show();
+        backBtn.onClick(handleBack);
+      } catch (e) {}
     }
+
     return () => {
-      if (isOpen) {
-        activeModalCount = Math.max(0, activeModalCount - 1);
-        if (activeModalCount === 0) {
-          document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+      if (backBtn) {
+        try {
+          backBtn.offClick(handleBack);
+        } catch (e) {}
+      }
+      activeModalCount = Math.max(0, activeModalCount - 1);
+      if (activeModalCount === 0) {
+        document.body.style.overflow = '';
+        if (backBtn) {
+          try {
+            backBtn.hide();
+          } catch (e) {}
         }
       }
     };
-  }, [isOpen]);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 

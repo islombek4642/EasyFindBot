@@ -45,7 +45,7 @@ export function VacancyCard({
   const renderSalary = () => {
     if (salaryType === 'negotiable') {
       return (
-        <span className="card-salary-box" style={{ fontSize: '0.95rem' }}>
+        <span className="card-salary-box card-salary-negotiable">
           {t('salary_types.negotiable')}
         </span>
       );
@@ -62,7 +62,7 @@ export function VacancyCard({
     }
     if (!Number(salaryMin) && !Number(salaryMax)) {
       return (
-        <span className="card-salary-box" style={{ fontSize: '0.95rem' }}>
+        <span className="card-salary-box card-salary-negotiable">
           {t('salary_types.negotiable')}
         </span>
       );
