@@ -192,8 +192,8 @@ export function BottomNav({ activeTab, onTabChange }) {
                 <span className="nav-icon">
                   <Icon
                     icon={isActive ? tab.icon : tab.iconOutline}
-                    width={isActive ? '15' : '20'}
-                    height={isActive ? '15' : '20'}
+                    width={isActive ? '16' : '20'}
+                    height={isActive ? '16' : '20'}
                   />
                 </span>
                 <span className="nav-tab-label">{tab.label}</span>

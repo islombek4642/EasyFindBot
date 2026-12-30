@@ -56,7 +56,7 @@ export function ResumeCard({
       <div className={`glass-card card-compact ${className}`} onClick={onClick}>
         <div className="card-compact-top">
           <span className="card-cat-icon" style={{ background: catColor }}>
-            <Icon icon={catIcon} width="17" height="17" />
+            <Icon icon={catIcon} width="18" height="18" />
           </span>
           <Badge variant="neutral">
             {experienceYears} {t('common.experience_years')}

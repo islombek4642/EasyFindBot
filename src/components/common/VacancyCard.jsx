@@ -152,7 +152,7 @@ export function VacancyCard({
       >
         <div className="card-compact-top">
           <span className="card-cat-icon" style={{ background: catColor }}>
-            <Icon icon={catIcon} width="17" height="17" />
+            <Icon icon={catIcon} width="18" height="18" />
           </span>
           {hasApplied && (
             <Badge variant="primary" icon="solar:check-circle-bold">

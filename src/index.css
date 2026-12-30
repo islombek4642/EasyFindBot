@@ -360,11 +360,21 @@ a {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
+  line-height: 0;
   border-radius: 50%;
   color: var(--text-secondary);
   transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), background 220ms ease, color 220ms ease;
+}
+
+.nav-tab-btn .nav-icon svg,
+.bento-icon-box svg,
+.card-cat-icon svg,
+.modal-close-btn svg,
+.theme-toggle-btn svg {
+  display: block;
+  flex-shrink: 0;
 }
 
 .nav-tab-btn.active .nav-icon {
@@ -1924,6 +1934,7 @@ a {
 .bento-icon-box {
   width: 34px;
   height: 34px;
+  line-height: 0;
   border-radius: 50%;
   background: #0A84FF;
   color: #ffffff;
@@ -2135,6 +2146,7 @@ a {
 .card-cat-icon {
   width: 32px;
   height: 32px;
+  line-height: 0;
   border-radius: 50%;
   background: #0A84FF;
   color: #ffffff;
