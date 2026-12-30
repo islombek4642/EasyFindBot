@@ -19,10 +19,9 @@ export function ThemeToggle({ className = '' }) {
       aria-label="Toggle visual theme"
     >
       <Icon
-        icon={isDark ? 'solar:sun-2-bold' : 'solar:moon-stars-bold'}
+        icon={isDark ? 'fluent-emoji:sun' : 'fluent-emoji:crescent-moon'}
         width="18"
         height="18"
-        style={{ color: isDark ? 'var(--warning)' : 'var(--accent-primary)' }}
       />
     </button>
   );

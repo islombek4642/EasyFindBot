@@ -126,7 +126,7 @@ export function VacancyCard({
   };
 
   const isClosed = status === 'closed';
-  const catIcon = CATEGORY_ICON_MAP[category] || 'solar:suitcase-tag-bold';
+  const catIcon = CATEGORY_ICON_MAP[category] || 'fluent-emoji:briefcase';
 
   const formatCompactSalary = () => {
     if (salaryType === 'negotiable' || (!Number(salaryMin) && !Number(salaryMax))) {
@@ -150,7 +150,7 @@ export function VacancyCard({
       >
         <div className="card-compact-top">
           <span className="card-cat-icon">
-            <Icon icon={catIcon} width="17" height="17" />
+            <Icon icon={catIcon} width="20" height="20" />
           </span>
           {hasApplied && (
             <Badge variant="primary" icon="solar:check-circle-bold">
@@ -175,7 +175,7 @@ export function VacancyCard({
 
         <div className="card-compact-footer">
           <span className="card-compact-region">
-            <Icon icon="solar:map-point-bold" width="12" height="12" />
+            <Icon icon="fluent-emoji:round-pushpin" width="13" height="13" />
             <span>{t(`regions.${region}`) || region}</span>
           </span>
           <span className="card-compact-views">

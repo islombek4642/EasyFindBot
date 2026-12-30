@@ -49,12 +49,12 @@ export function ResumeCard({
     '';
 
   if (compact) {
-    const catIcon = CATEGORY_ICON_MAP[category] || 'solar:user-bold';
+    const catIcon = CATEGORY_ICON_MAP[category] || 'fluent-emoji:busts-in-silhouette';
     return (
       <div className={`glass-card card-compact ${className}`} onClick={onClick}>
         <div className="card-compact-top">
           <span className="card-cat-icon">
-            <Icon icon={catIcon} width="17" height="17" />
+            <Icon icon={catIcon} width="20" height="20" />
           </span>
           <Badge variant="neutral">
             {experienceYears} {t('common.experience_years')}
@@ -78,7 +78,7 @@ export function ResumeCard({
 
         <div className="card-compact-footer">
           <span className="card-compact-region">
-            <Icon icon="solar:map-point-bold" width="12" height="12" />
+            <Icon icon="fluent-emoji:round-pushpin" width="13" height="13" />
             <span>{t(`regions.${region}`) || region}</span>
           </span>
         </div>

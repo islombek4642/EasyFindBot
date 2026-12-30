@@ -208,7 +208,7 @@ export function ProfileView({ initialModal = null, onClearInitialModal = null })
             onClick={() => setShowEmployerVacancies(true)}
           >
             <div className="menu-row-left">
-              <Icon icon="solar:documents-minimalistic-bold" width="22" height="22" className="menu-row-icon" />
+              <Icon icon="fluent-emoji:briefcase" width="22" height="22" className="menu-row-icon" />
               <span className="menu-row-label">{t('profile.my_vacancies')}</span>
             </div>
             <Icon icon="solar:alt-arrow-right-linear" width="18" height="18" className="menu-row-chevron" />
@@ -223,7 +223,7 @@ export function ProfileView({ initialModal = null, onClearInitialModal = null })
           >
             <div className="bento-tile-top">
               <span className="bento-icon-box">
-                <Icon icon="solar:letter-opened-bold" width="18" height="18" />
+                <Icon icon="fluent-emoji:envelope" width="20" height="20" />
               </span>
               <Icon icon="solar:alt-arrow-right-linear" width="16" height="16" className="menu-row-chevron" />
             </div>
@@ -237,7 +237,7 @@ export function ProfileView({ initialModal = null, onClearInitialModal = null })
           >
             <div className="bento-tile-top">
               <span className="bento-icon-box success">
-                <Icon icon="solar:user-hand-up-bold" width="18" height="18" />
+                <Icon icon="fluent-emoji:memo" width="20" height="20" />
               </span>
               <Icon icon="solar:alt-arrow-right-linear" width="16" height="16" className="menu-row-chevron" />
             </div>
@@ -253,7 +253,7 @@ export function ProfileView({ initialModal = null, onClearInitialModal = null })
           >
             <div className="bento-tile-top">
               <span className="bento-icon-box">
-                <Icon icon="solar:bell-bing-bold" width="18" height="18" />
+                <Icon icon="fluent-emoji:bell" width="20" height="20" />
               </span>
               <Icon icon="solar:alt-arrow-right-linear" width="16" height="16" className="menu-row-chevron" />
             </div>
@@ -263,7 +263,7 @@ export function ProfileView({ initialModal = null, onClearInitialModal = null })
           <div className="glass-card bento-tile">
             <div className="bento-tile-top">
               <span className={`bento-icon-box ${resume ? 'success' : ''}`}>
-                <Icon icon={resume ? 'solar:check-circle-bold' : 'solar:document-text-bold'} width="18" height="18" />
+                <Icon icon="fluent-emoji:page-facing-up" width="20" height="20" />
               </span>
             </div>
             <span className="bento-label">

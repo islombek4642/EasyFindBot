@@ -254,7 +254,7 @@ export function VacanciesView({ initialVacancyId = null, onClearInitialVacancyId
           className={`chip-btn ${selectedCategory === 'all' ? 'active' : ''}`}
           onClick={() => setSelectedCategory('all')}
         >
-          <Icon icon="solar:widget-bold" width="14" height="14" />
+          <Icon icon="fluent-emoji:sparkles" width="15" height="15" />
           {t('categories.all')}
         </button>
         {CATEGORIES.map((cat) => {
