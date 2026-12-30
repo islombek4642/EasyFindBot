@@ -9,6 +9,7 @@ import { Badge } from './Badge.jsx';
 import { CATEGORIES } from '../../constants/categories.js';
 
 const CATEGORY_ICON_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.icon]));
+const CATEGORY_COLOR_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.color]));
 
 export function ResumeCard({
   resume,
@@ -49,12 +50,13 @@ export function ResumeCard({
     '';
 
   if (compact) {
-    const catIcon = CATEGORY_ICON_MAP[category] || 'flat-color-icons:manager';
+    const catIcon = CATEGORY_ICON_MAP[category] || 'solar:user-bold';
+    const catColor = CATEGORY_COLOR_MAP[category] || '#0A84FF';
     return (
       <div className={`glass-card card-compact ${className}`} onClick={onClick}>
         <div className="card-compact-top">
-          <span className="card-cat-icon">
-            <Icon icon={catIcon} width="20" height="20" />
+          <span className="card-cat-icon" style={{ background: catColor }}>
+            <Icon icon={catIcon} width="17" height="17" />
           </span>
           <Badge variant="neutral">
             {experienceYears} {t('common.experience_years')}
@@ -78,7 +80,7 @@ export function ResumeCard({
 
         <div className="card-compact-footer">
           <span className="card-compact-region">
-            <Icon icon="flat-color-icons:globe" width="13" height="13" />
+            <Icon icon="solar:map-point-bold" width="12" height="12" />
             <span>{t(`regions.${region}`) || region}</span>
           </span>
         </div>

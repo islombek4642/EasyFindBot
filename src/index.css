@@ -1900,9 +1900,9 @@ a {
 .bento-icon-box {
   width: 34px;
   height: 34px;
-  border-radius: var(--radius-sm);
-  background: var(--accent-subtle);
-  color: var(--accent-primary);
+  border-radius: 50%;
+  background: #0A84FF;
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1910,8 +1910,23 @@ a {
 }
 
 .bento-icon-box.success {
-  background: var(--success-subtle);
-  color: var(--success);
+  background: #34C759;
+  color: #ffffff;
+}
+
+.bento-icon-box.purple {
+  background: #AF52DE;
+  color: #ffffff;
+}
+
+.bento-icon-box.orange {
+  background: #FF9500;
+  color: #ffffff;
+}
+
+.bento-icon-box.indigo {
+  background: #5856D6;
+  color: #ffffff;
 }
 
 .bento-value {
@@ -2096,9 +2111,9 @@ a {
 .card-cat-icon {
   width: 32px;
   height: 32px;
-  border-radius: 10px;
-  background: var(--accent-subtle);
-  color: var(--accent-primary);
+  border-radius: 50%;
+  background: #0A84FF;
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;

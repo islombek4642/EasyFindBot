@@ -395,11 +395,11 @@ export function AdminPanelView({ onExit }) {
   const employersPct = 100 - seekersPct;
 
   const adminTabs = [
-    { key: ADMIN_TABS.STATS, label: t('admin.tab_stats'), icon: 'flat-color-icons:bar-chart' },
-    { key: ADMIN_TABS.MODERATION, label: t('admin.tab_mod'), icon: 'flat-color-icons:approval' },
-    { key: ADMIN_TABS.USERS, label: t('admin.tab_users'), icon: 'flat-color-icons:conference-call' },
+    { key: ADMIN_TABS.STATS, label: t('admin.tab_stats'), icon: 'solar:chart-2-bold' },
+    { key: ADMIN_TABS.MODERATION, label: t('admin.tab_mod'), icon: 'solar:clipboard-check-bold' },
+    { key: ADMIN_TABS.USERS, label: t('admin.tab_users'), icon: 'solar:users-group-rounded-bold' },
     ...(isSuperAdmin
-      ? [{ key: ADMIN_TABS.SETTINGS, label: t('admin.tab_settings'), icon: 'flat-color-icons:settings' }]
+      ? [{ key: ADMIN_TABS.SETTINGS, label: t('admin.tab_settings'), icon: 'solar:settings-bold' }]
       : []),
     { key: 'exit', label: t('admin.tab_exit'), icon: 'solar:logout-2-bold' },
   ];
@@ -427,7 +427,7 @@ export function AdminPanelView({ onExit }) {
                 <div className="glass-card admin-kpi-card">
                   <div className="admin-kpi-head">
                     <span className="bento-icon-box">
-                      <Icon icon="flat-color-icons:conference-call" width="20" height="20" />
+                      <Icon icon="solar:users-group-rounded-bold" width="18" height="18" />
                     </span>
                     <span className="admin-kpi-delta">
                       {t('admin.today_plus', { count: stats.newUsers24h || 0 })}
@@ -440,7 +440,7 @@ export function AdminPanelView({ onExit }) {
                 <div className="glass-card admin-kpi-card">
                   <div className="admin-kpi-head">
                     <span className="bento-icon-box success">
-                      <Icon icon="flat-color-icons:briefcase" width="20" height="20" />
+                      <Icon icon="solar:suitcase-tag-bold" width="18" height="18" />
                     </span>
                     <span className="admin-kpi-delta">
                       {t('admin.today_plus', { count: stats.newVacancies24h || 0 })}
@@ -452,8 +452,8 @@ export function AdminPanelView({ onExit }) {
 
                 <div className="glass-card admin-kpi-card">
                   <div className="admin-kpi-head">
-                    <span className="bento-icon-box">
-                      <Icon icon="flat-color-icons:sms" width="20" height="20" />
+                    <span className="bento-icon-box purple">
+                      <Icon icon="solar:letter-opened-bold" width="18" height="18" />
                     </span>
                     <span className="admin-kpi-delta">
                       {t('admin.today_plus', { count: stats.newApplications24h || 0 })}
@@ -465,8 +465,8 @@ export function AdminPanelView({ onExit }) {
 
                 <div className="glass-card admin-kpi-card">
                   <div className="admin-kpi-head">
-                    <span className="bento-icon-box success">
-                      <Icon icon="flat-color-icons:document" width="20" height="20" />
+                    <span className="bento-icon-box orange">
+                      <Icon icon="solar:document-text-bold" width="18" height="18" />
                     </span>
                   </div>
                   <div className="admin-kpi-val">{stats.activeResumes || 0}</div>
@@ -782,7 +782,9 @@ export function AdminPanelView({ onExit }) {
           {/* Broadcast */}
           <div className="glass-card admin-chart-card">
             <div className="admin-chart-title">
-              <Icon icon="flat-color-icons:advertising" width="20" height="20" />
+              <span className="bento-icon-box purple">
+                <Icon icon="solar:megaphone-bold" width="18" height="18" />
+              </span>
               <span>{t('admin.broadcast_title')}</span>
             </div>
 
@@ -805,9 +807,9 @@ export function AdminPanelView({ onExit }) {
 
             <div className="chip-strip">
               {[
-                { id: 'text', label: t('admin.broadcast_media_text'), icon: 'flat-color-icons:document' },
-                { id: 'photo', label: t('admin.broadcast_media_photo'), icon: 'flat-color-icons:gallery' },
-                { id: 'video', label: t('admin.broadcast_media_video'), icon: 'flat-color-icons:clapperboard' },
+                { id: 'text', label: t('admin.broadcast_media_text'), icon: 'solar:document-text-bold' },
+                { id: 'photo', label: t('admin.broadcast_media_photo'), icon: 'solar:gallery-bold' },
+                { id: 'video', label: t('admin.broadcast_media_video'), icon: 'solar:videocamera-bold' },
               ].map((mt) => (
                 <button
                   key={mt.id}

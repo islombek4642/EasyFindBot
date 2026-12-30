@@ -9,6 +9,7 @@ import { Badge } from './Badge.jsx';
 import { CATEGORIES } from '../../constants/categories.js';
 
 const CATEGORY_ICON_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.icon]));
+const CATEGORY_COLOR_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.color]));
 
 export function VacancyCard({
   vacancy,
@@ -126,7 +127,8 @@ export function VacancyCard({
   };
 
   const isClosed = status === 'closed';
-  const catIcon = CATEGORY_ICON_MAP[category] || 'flat-color-icons:briefcase';
+  const catIcon = CATEGORY_ICON_MAP[category] || 'solar:suitcase-tag-bold';
+  const catColor = CATEGORY_COLOR_MAP[category] || '#0A84FF';
 
   const formatCompactSalary = () => {
     if (salaryType === 'negotiable' || (!Number(salaryMin) && !Number(salaryMax))) {
@@ -149,8 +151,8 @@ export function VacancyCard({
         onClick={onClick}
       >
         <div className="card-compact-top">
-          <span className="card-cat-icon">
-            <Icon icon={catIcon} width="20" height="20" />
+          <span className="card-cat-icon" style={{ background: catColor }}>
+            <Icon icon={catIcon} width="17" height="17" />
           </span>
           {hasApplied && (
             <Badge variant="primary" icon="solar:check-circle-bold">
@@ -175,7 +177,7 @@ export function VacancyCard({
 
         <div className="card-compact-footer">
           <span className="card-compact-region">
-            <Icon icon="flat-color-icons:globe" width="13" height="13" />
+            <Icon icon="solar:map-point-bold" width="12" height="12" />
             <span>{t(`regions.${region}`) || region}</span>
           </span>
           <span className="card-compact-views">

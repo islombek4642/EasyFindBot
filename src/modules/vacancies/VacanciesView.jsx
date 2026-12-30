@@ -153,7 +153,7 @@ export function VacanciesView({ initialVacancyId = null, onClearInitialVacancyId
   };
 
   const categoryOptions = [
-    { value: 'all', label: t('categories.all'), icon: 'flat-color-icons:list' },
+    { value: 'all', label: t('categories.all'), icon: 'solar:widget-bold' },
     ...CATEGORIES.map((c) => ({
       value: c.id,
       label: t(`categories.${c.id}`) || c.id,
@@ -223,7 +223,7 @@ export function VacanciesView({ initialVacancyId = null, onClearInitialVacancyId
           <div className="glass-card filter-panel">
             <Select
               label={t('vacancies.filter_category')}
-              icon="flat-color-icons:list"
+              icon="solar:widget-bold"
               options={categoryOptions}
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
