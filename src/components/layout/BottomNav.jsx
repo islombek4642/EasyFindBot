@@ -6,9 +6,11 @@ import React, { useState, useEffect } from 'react';
 import { Icon } from '@iconify/react';
 import { ROUTES } from '../../constants/routes.js';
 import { useTranslation } from '../../locales/index.jsx';
+import { useAuth } from '../../hooks/useAuth.js';
 
 export function BottomNav({ activeTab, onTabChange }) {
   const { t } = useTranslation();
+  const { user, isAdmin } = useAuth();
   const [isKeyboardOpen, setIsKeyboardOpen] = useState(false);
 
   useEffect(() => {
@@ -82,6 +84,18 @@ export function BottomNav({ activeTab, onTabChange }) {
     };
   }, []);
 
+  if (activeTab === ROUTES.ADMIN) return null;
+
+  const tgUser = typeof window !== 'undefined' ? window.Telegram?.WebApp?.initDataUnsafe?.user : null;
+  const profilePhoto = user?.photo_url || tgUser?.photo_url || null;
+  const profileInitial = (
+    user?.first_name ||
+    user?.firstName ||
+    tgUser?.first_name ||
+    user?.username ||
+    'U'
+  ).charAt(0).toUpperCase();
+
   const tabs = [
     {
       key: ROUTES.VACANCIES,
@@ -101,11 +115,20 @@ export function BottomNav({ activeTab, onTabChange }) {
       icon: 'solar:users-group-rounded-bold',
       iconOutline: 'solar:users-group-rounded-linear',
     },
+    ...(isAdmin
+      ? [
+          {
+            key: ROUTES.ADMIN,
+            label: t('nav.admin'),
+            icon: 'solar:shield-star-bold',
+            iconOutline: 'solar:shield-star-linear',
+          },
+        ]
+      : []),
     {
       key: ROUTES.PROFILE,
       label: t('nav.profile'),
-      icon: 'solar:user-circle-bold',
-      iconOutline: 'solar:user-circle-linear',
+      isProfile: true,
     },
   ];
 
@@ -123,23 +146,33 @@ export function BottomNav({ activeTab, onTabChange }) {
 
   return (
     <nav className={`floating-bottom-nav ${isKeyboardOpen ? 'keyboard-hidden' : ''}`}>
-      <div className="nav-inner">
+      <div className={`nav-inner ${isAdmin ? 'nav-inner-5' : ''}`}>
         {tabs.map((tab) => {
           const isActive = activeTab === tab.key;
           return (
             <button
               key={tab.key}
               type="button"
-              className={`nav-tab-btn ${isActive ? 'active' : ''}`}
+              className={`nav-tab-btn ${isActive ? 'active' : ''} ${tab.isProfile ? 'nav-tab-profile' : ''}`}
               onClick={() => handleTabClick(tab.key)}
             >
-              <span className="nav-icon">
-                <Icon
-                  icon={isActive ? tab.icon : tab.iconOutline}
-                  width="22"
-                  height="22"
-                />
-              </span>
+              {tab.isProfile ? (
+                <span className={`nav-avatar-ring ${isActive ? 'active' : ''}`}>
+                  {profilePhoto ? (
+                    <img src={profilePhoto} alt={tab.label} className="nav-avatar-img" />
+                  ) : (
+                    <span className="nav-avatar-fallback">{profileInitial}</span>
+                  )}
+                </span>
+              ) : (
+                <span className="nav-icon">
+                  <Icon
+                    icon={isActive ? tab.icon : tab.iconOutline}
+                    width="22"
+                    height="22"
+                  />
+                </span>
+              )}
               <span>{tab.label}</span>
             </button>
           );

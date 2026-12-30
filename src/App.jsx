@@ -11,6 +11,7 @@ import { VacanciesView } from './modules/vacancies/VacanciesView.jsx';
 import { PostJobWizard } from './modules/post-job/PostJobWizard.jsx';
 import { ResumesView } from './modules/resumes/ResumesView.jsx';
 import { ProfileView } from './modules/profile/ProfileView.jsx';
+import { AdminPanelView } from './modules/admin/AdminPanelView.jsx';
 
 export function App() {
   const {
@@ -69,6 +70,10 @@ export function App() {
             initialModal={initialProfileModal}
             onClearInitialModal={clearInitialProfileModal}
           />
+        )}
+
+        {activeTab === ROUTES.ADMIN && (
+          <AdminPanelView onExit={() => setActiveTab(ROUTES.VACANCIES)} />
         )}
       </main>
 

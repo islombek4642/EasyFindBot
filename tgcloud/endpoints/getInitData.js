@@ -1,7 +1,7 @@
 import { db } from 'sdk';
 import { eq } from 'sdk/db';
 import { users, resumes } from '../schema.js';
-import { isUserAdmin, getAuthenticatedUserId } from '../lib/bot/auth.js';
+import { isUserAdmin, isUserSuperAdmin, getAuthenticatedUserId } from '../lib/bot/auth.js';
 
 export default async function (input, ctx) {
   const tgUser = ctx?.initData?.user;
@@ -63,6 +63,7 @@ export default async function (input, ctx) {
     .get();
 
   const isAdmin = await isUserAdmin(userId);
+  const isSuperAdmin = isUserSuperAdmin(userId);
 
   return {
     success: true,
@@ -77,5 +78,6 @@ export default async function (input, ctx) {
     resume: userResume || null,
     hasResume: !!userResume,
     isAdmin,
+    isSuperAdmin,
   };
 }

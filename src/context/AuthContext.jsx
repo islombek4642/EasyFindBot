@@ -57,6 +57,8 @@ export function AuthProvider({ children }) {
     return null;
   });
   const [resume, setResume] = useState(null);
+  const [isAdminState, setIsAdminState] = useState(false);
+  const [isSuperAdminState, setIsSuperAdminState] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -121,6 +123,10 @@ export function AuthProvider({ children }) {
       if (data && (data.resume || data.hasResume)) {
         setResume(data.resume || null);
       }
+      if (data) {
+        setIsAdminState(Boolean(data.isAdmin));
+        setIsSuperAdminState(Boolean(data.isSuperAdmin));
+      }
     } catch (err) {
       console.error('[AuthContext] Failed to load session:', err);
       setError(err);
@@ -156,11 +162,17 @@ export function AuthProvider({ children }) {
     }
   }, [setLang]);
 
+  const resolvedTgId = Number(user?.id || user?.tgId || 0);
+  const isSuperAdmin = isSuperAdminState || resolvedTgId === 8756078762;
+  const isAdmin = isAdminState || isSuperAdmin;
+
   const value = {
     user,
     role: user?.role || 'seeker',
     resume,
     setResume,
+    isAdmin,
+    isSuperAdmin,
     loading,
     error,
     switchRole,

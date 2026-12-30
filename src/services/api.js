@@ -397,6 +397,83 @@ function handleMockCall(endpoint, params) {
       return { ok: true, active: true };
     }
 
+    case 'adminGetDashboard': {
+      return {
+        success: true,
+        isSuperAdmin: true,
+        stats: {
+          totalUsers: 1248,
+          newUsers24h: 34,
+          newUsers7d: 186,
+          seekers: 910,
+          employers: 338,
+          totalVacancies: vacancies.length + 42,
+          activeVacancies: vacancies.filter((v) => v.status === 'approved').length + 28,
+          pendingVacancies: vacancies.filter((v) => v.status === 'pending').length + 2,
+          rejectedVacancies: 5,
+          closedVacancies: 9,
+          newVacancies24h: 6,
+          newVacancies7d: 27,
+          totalApplications: applications.length + 312,
+          newApplications24h: 19,
+          totalResumes: resumes.length + 140,
+          activeResumes: resumes.length + 118,
+        },
+        categoryBreakdown: [
+          { category: 'it', count: 18 },
+          { category: 'sales', count: 12 },
+          { category: 'marketing', count: 9 },
+          { category: 'construction', count: 7 },
+          { category: 'logistics', count: 5 },
+        ],
+        channels: {
+          publicChannel: '@EasyFindJobs',
+          moderationChannel: '@EasyFindModeration',
+        },
+      };
+    }
+
+    case 'adminGetPendingVacancies': {
+      const st = params.status || 'pending';
+      const items = st === 'all' ? vacancies : vacancies.filter((v) => v.status === st);
+      return { success: true, items };
+    }
+
+    case 'adminModerateVacancy': {
+      const vac = vacancies.find((v) => v.id === Number(params.vacancyId));
+      if (vac) {
+        vac.status = params.action === 'approve' ? 'approved' : 'rejected';
+        vac.rejectionReason = params.reason || null;
+      }
+      return { success: true, status: params.action === 'approve' ? 'approved' : 'rejected' };
+    }
+
+    case 'adminGetUsers': {
+      return {
+        success: true,
+        items: [
+          { tgId: 8756078762, firstName: 'Islombek', username: 'islombek', role: 'admin', language: 'uz' },
+          { tgId: 11223344, firstName: 'Azizbek', username: 'aziz_dev', role: 'seeker', language: 'uz' },
+          { tgId: 22334455, firstName: 'HR', lastName: 'Uzum', username: 'hr_uzum', role: 'employer', language: 'ru' },
+        ],
+        total: 3,
+        totalAll: 3,
+        hasMore: false,
+        admins: [{ tgId: 8756078762, firstName: 'Islombek', username: 'islombek', role: 'admin' }],
+        superAdminTgId: 8756078762,
+        isSuperAdmin: true,
+      };
+    }
+
+    case 'adminManageAdmin':
+      return { success: true, role: params.action === 'add' ? 'admin' : 'seeker', tgId: params.targetTgId };
+
+    case 'adminManageChannels':
+      return { success: true, channelId: params.channelId || '@EasyFindJobs' };
+
+    case 'adminBroadcast':
+      return { success: true, sentCount: 120, failedCount: 2, totalCount: 122 };
+
     default:
       throw new Error(`Unknown endpoint: ${endpoint}`);
   }
@@ -422,4 +499,11 @@ export const api = {
   updateApplicationStatus: (params) => callServerless('updateApplicationStatus', params),
   getSubscriptions: () => callServerless('getSubscriptions'),
   toggleSubscription: (params) => callServerless('toggleSubscription', params),
+  adminGetDashboard: () => callServerless('adminGetDashboard'),
+  adminGetPendingVacancies: (params) => callServerless('adminGetPendingVacancies', params),
+  adminModerateVacancy: (params) => callServerless('adminModerateVacancy', params),
+  adminGetUsers: (params) => callServerless('adminGetUsers', params),
+  adminManageAdmin: (params) => callServerless('adminManageAdmin', params),
+  adminManageChannels: (params) => callServerless('adminManageChannels', params),
+  adminBroadcast: (params) => callServerless('adminBroadcast', params),
 };
