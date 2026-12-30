@@ -7,6 +7,10 @@ import { Icon } from '@iconify/react';
 import { useTranslation } from '../../locales/index.jsx';
 import { useAuth } from '../../hooks/useAuth.js';
 import { Modal, Badge, Button, Input } from '../../components/common/index.js';
+import { CATEGORIES } from '../../constants/categories.js';
+
+const CATEGORY_ICON_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.icon]));
+const CATEGORY_COLOR_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.color]));
 
 export function VacancyDetailModal({
   vacancy: rawVacancy,
@@ -125,6 +129,19 @@ export function VacancyDetailModal({
     }
   };
 
+  const catIcon = CATEGORY_ICON_MAP[category] || 'solar:suitcase-tag-bold';
+  const catColor = CATEGORY_COLOR_MAP[category] || '#0A84FF';
+
+  const formatSalaryText = () => {
+    if (salaryType === 'negotiable' || (!Number(salaryMin) && !Number(salaryMax))) {
+      return t('salary_types.negotiable');
+    }
+    if (salaryType === 'fixed') {
+      return `${Number(salaryMin || 0).toLocaleString()} ${displayCurrency} ${t('vacancies.per_month')}`;
+    }
+    return `${Number(salaryMin || 0).toLocaleString()} - ${Number(salaryMax || 0).toLocaleString()} ${displayCurrency} ${t('vacancies.per_month')}`;
+  };
+
   return (
     <Modal
       isOpen={isOpen}
@@ -134,151 +151,101 @@ export function VacancyDetailModal({
       }}
       title={t('vacancies.details_title')}
     >
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-        <div>
-          <h2 style={{ fontSize: '1.25rem', marginBottom: '4px' }}>{title}</h2>
-          <div className="card-company-name" style={{ fontSize: '0.95rem' }}>
-            <Icon icon="solar:buildings-2-bold" width="16" height="16" />
-            {displayCompany}
-          </div>
-        </div>
-
+      <div className="drawer-stack">
+        {/* Portals-Inspired Hero Card */}
         <div
+          className="drawer-hero-card"
           style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            fontSize: '0.82rem',
-            color: 'var(--text-secondary)',
-            padding: '2px 0',
+            background: `linear-gradient(160deg, ${catColor}26 0%, var(--bg-input) 100%)`,
           }}
         >
-          {createdAt && (
-            <span style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-              <Icon icon="solar:calendar-date-bold" width="15" height="15" />
-              <span>{t('vacancies.published_at')}: {formatDateTime(createdAt)}</span>
-            </span>
-          )}
-          <span style={{ display: 'flex', alignItems: 'center', gap: '5px', marginLeft: 'auto' }}>
-            <Icon icon="solar:eye-bold" width="15" height="15" />
-            <span>{viewsCount || 0} {t('common.views')}</span>
+          <span className="drawer-hero-icon" style={{ background: catColor }}>
+            <Icon icon={catIcon} width="24" height="24" />
           </span>
-        </div>
-
-        <div className="card-meta-row">
+          <h2 className="drawer-hero-title">{title}</h2>
+          <div className="drawer-hero-sub">
+            <Icon icon="solar:buildings-2-bold" width="15" height="15" />
+            <span>{displayCompany}</span>
+          </div>
           {vacancy.status === 'closed' && (
             <Badge variant="danger" icon="solar:lock-bold">
               {t('statuses.closed')}
             </Badge>
           )}
-          <Badge variant="primary" icon="solar:widget-bold">
-            {t(`categories.${category}`) || category}
-          </Badge>
-          <Badge variant="neutral" icon="solar:map-point-bold">
-            {t(`regions.${region}`) || region}
-          </Badge>
-          {employmentType && (
-            <Badge variant="neutral" icon="solar:clock-circle-bold">
-              {t(`employment_types.${employmentType}`) || employmentType}
-            </Badge>
-          )}
         </div>
 
-        <div
-          style={{
-            background: 'var(--bg-input)',
-            padding: '12px 16px',
-            borderRadius: 'var(--radius-md)',
-            border: '1px solid var(--border-subtle)',
-          }}
-        >
-          <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '4px' }}>
-            {t('common.salary')}
+        {/* Grouped Spec Table */}
+        <div className="drawer-spec-table">
+          <div className="drawer-spec-row">
+            <span className="drawer-spec-label">{t('common.salary')}</span>
+            <span className="drawer-spec-val salary">{formatSalaryText()}</span>
           </div>
-          {renderSalary()}
+          <div className="drawer-spec-row">
+            <span className="drawer-spec-label">{t('vacancies.filter_category')}</span>
+            <span className="drawer-spec-val">{t(`categories.${category}`) || category}</span>
+          </div>
+          <div className="drawer-spec-row">
+            <span className="drawer-spec-label">{t('vacancies.filter_region')}</span>
+            <span className="drawer-spec-val">{t(`regions.${region}`) || region}</span>
+          </div>
+          {employmentType && (
+            <div className="drawer-spec-row">
+              <span className="drawer-spec-label">{t('post_job.type_label')}</span>
+              <span className="drawer-spec-val">{t(`employment_types.${employmentType}`) || employmentType}</span>
+            </div>
+          )}
+          <div className="drawer-spec-row">
+            <span className="drawer-spec-label">{t('vacancies.published_at')}</span>
+            <span className="drawer-spec-val">
+              {createdAt ? `${formatDateTime(createdAt)} · ` : ''}
+              {viewsCount || 0} {t('common.views')}
+            </span>
+          </div>
         </div>
 
         {description && (
-          <div>
-            <h4 style={{ fontSize: '0.95rem', marginBottom: '6px' }}>{t('common.description')}</h4>
-            <p style={{ whiteSpace: 'pre-wrap', lineHeight: 1.5 }}>{description}</p>
+          <div className="drawer-section-card">
+            <span className="drawer-section-title">{t('common.description')}</span>
+            <p className="drawer-section-body">{description}</p>
           </div>
         )}
 
         {requirements && (
-          <div>
-            <h4 style={{ fontSize: '0.95rem', marginBottom: '6px' }}>{t('common.requirements')}</h4>
-            <p style={{ whiteSpace: 'pre-wrap', lineHeight: 1.5 }}>{requirements}</p>
+          <div className="drawer-section-card">
+            <span className="drawer-section-title">{t('common.requirements')}</span>
+            <p className="drawer-section-body">{requirements}</p>
           </div>
         )}
 
         {contacts && (
-          <div>
-            <h4 style={{ fontSize: '0.95rem', marginBottom: '6px' }}>{t('common.contacts')}</h4>
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                color: 'var(--accent-primary)',
-                fontWeight: 600,
-              }}
-            >
-              <Icon icon="solar:phone-calling-bold" width="18" height="18" />
+          <div className="drawer-section-card">
+            <span className="drawer-section-title">{t('common.contacts')}</span>
+            <div className="drawer-hero-sub">
+              <Icon icon="solar:phone-calling-bold" width="16" height="16" />
               <span>{contacts}</span>
             </div>
           </div>
         )}
 
         {/* Action / Apply Section */}
-        <div style={{ marginTop: '8px', borderTop: '1px solid var(--border-subtle)', paddingTop: '16px' }}>
+        <div>
           {isOwner ? (
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px',
-                padding: '12px 16px',
-                borderRadius: 'var(--radius-md)',
-                background: 'var(--bg-input)',
-                color: 'var(--text-secondary)',
-                fontSize: '0.9rem',
-                fontWeight: 500,
-                textAlign: 'center',
-                border: '1px solid var(--border-subtle)',
-              }}
-            >
-              <Icon icon="solar:user-check-bold" width="20" height="20" style={{ color: 'var(--accent-primary)' }} />
+            <div className="drawer-notice-box">
+              <Icon icon="solar:user-check-bold" width="20" height="20" />
               <span>{t('vacancies.own_vacancy_notice')}</span>
             </div>
           ) : vacancy.status === 'closed' ? (
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px',
-                padding: '12px 16px',
-                borderRadius: 'var(--radius-md)',
-                background: 'var(--bg-input)',
-                color: 'var(--text-tertiary)',
-                fontSize: '0.88rem',
-                fontWeight: 500,
-                textAlign: 'center',
-                border: '1px solid var(--border-subtle)',
-              }}
-            >
-              <Icon icon="solar:lock-bold" width="18" height="18" style={{ color: 'var(--text-tertiary)' }} />
+            <div className="drawer-notice-box">
+              <Icon icon="solar:lock-bold" width="18" height="18" />
               <span>{t('vacancies.closed_notice')}</span>
             </div>
           ) : hasApplied ? (
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', color: 'var(--success)' }}>
-              <Icon icon="solar:check-circle-bold" width="22" height="22" />
-              <span style={{ fontWeight: 600 }}>{t('vacancies.applied_btn')}</span>
+            <div className="drawer-notice-box success">
+              <Icon icon="solar:check-circle-bold" width="20" height="20" />
+              <span>{t('vacancies.applied_btn')}</span>
             </div>
           ) : showApplyForm ? (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <div className="drawer-stack">
               <Input
                 multiline
                 rows={3}
@@ -286,12 +253,12 @@ export function VacancyDetailModal({
                 value={coverLetter}
                 onChange={(e) => setCoverLetter(e.target.value)}
               />
-              <div style={{ display: 'flex', gap: '10px' }}>
+              <div className="drawer-actions-row">
                 <Button
                   variant="secondary"
                   size="md"
                   onClick={() => setShowApplyForm(false)}
-                  style={{ flex: 1 }}
+                  className="drawer-action-flex-1"
                 >
                   {t('common.cancel')}
                 </Button>
@@ -301,7 +268,7 @@ export function VacancyDetailModal({
                   icon="solar:plain-bold"
                   loading={applying}
                   onClick={handleSubmitApply}
-                  style={{ flex: 2 }}
+                  className="drawer-action-flex-2"
                 >
                   {t('common.apply')}
                 </Button>

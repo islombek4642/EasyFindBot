@@ -5,7 +5,11 @@
 import React from 'react';
 import { Icon } from '@iconify/react';
 import { useTranslation } from '../../locales/index.jsx';
-import { Modal, Badge, Button } from '../../components/common/index.js';
+import { Modal, Button } from '../../components/common/index.js';
+import { CATEGORIES } from '../../constants/categories.js';
+
+const CATEGORY_ICON_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.icon]));
+const CATEGORY_COLOR_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c.color]));
 
 export function ResumeDetailModal({ resume, isOpen, onClose }) {
   const { t } = useTranslation();
@@ -48,77 +52,66 @@ export function ResumeDetailModal({ resume, isOpen, onClose }) {
     }
   };
 
+  const catIcon = CATEGORY_ICON_MAP[category] || 'solar:user-bold';
+  const catColor = CATEGORY_COLOR_MAP[category] || '#0A84FF';
+
   return (
     <Modal
       isOpen={isOpen}
       onClose={onClose}
       title={t('resumes.details_title')}
     >
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-        {/* Candidate & Position Header */}
-        <div>
-          <h2 style={{ fontSize: '1.2rem', marginBottom: '4px', fontWeight: 700 }}>
-            {title}
-          </h2>
+      <div className="drawer-stack">
+        {/* Portals-Inspired Hero Card */}
+        <div
+          className="drawer-hero-card"
+          style={{
+            background: `linear-gradient(160deg, ${catColor}26 0%, var(--bg-input) 100%)`,
+          }}
+        >
+          <span className="drawer-hero-icon" style={{ background: catColor }}>
+            <Icon icon={catIcon} width="24" height="24" />
+          </span>
+          <h2 className="drawer-hero-title">{title}</h2>
           {displayName && (
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '6px',
-                fontSize: '0.92rem',
-                color: 'var(--text-secondary)',
-                fontWeight: 500,
-              }}
-            >
-              <Icon icon="solar:user-bold" width="16" height="16" style={{ color: 'var(--accent-primary)' }} />
+            <div className="drawer-hero-sub">
+              <Icon icon="solar:user-bold" width="15" height="15" />
               <span>{displayName}</span>
             </div>
           )}
         </div>
 
-        {/* Badges Row */}
-        <div className="card-meta-row">
-          <Badge variant="primary" icon="solar:user-bold">
-            {experienceYears} {t('common.experience_years')}
-          </Badge>
-          <Badge variant="neutral" icon="solar:widget-bold">
-            {t(`categories.${category}`) || category}
-          </Badge>
-          <Badge variant="neutral" icon="solar:map-point-bold">
-            {t(`regions.${region}`) || region}
-          </Badge>
-        </div>
-
-        {/* Expected Salary Box (if specified) */}
-        {expectedSalary && (
-          <div
-            style={{
-              background: 'var(--bg-input)',
-              padding: '12px 16px',
-              borderRadius: 'var(--radius-md)',
-              border: '1px solid var(--border-subtle)',
-            }}
-          >
-            <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginBottom: '4px' }}>
-              {t('common.expected_salary')}
+        {/* Grouped Spec Table */}
+        <div className="drawer-spec-table">
+          {expectedSalary && (
+            <div className="drawer-spec-row">
+              <span className="drawer-spec-label">{t('common.expected_salary')}</span>
+              <span className="drawer-spec-val salary">
+                {Number(expectedSalary) ? `${Number(expectedSalary).toLocaleString()} ${salaryCurrency}` : expectedSalary}
+              </span>
             </div>
-            <div className="card-salary-box" style={{ fontSize: '1.1rem' }}>
-              <span>{Number(expectedSalary) ? Number(expectedSalary).toLocaleString() : expectedSalary}</span>
-              <span className="card-salary-unit"> {salaryCurrency}</span>
-            </div>
+          )}
+          <div className="drawer-spec-row">
+            <span className="drawer-spec-label">{t('vacancies.filter_category')}</span>
+            <span className="drawer-spec-val">{t(`categories.${category}`) || category}</span>
           </div>
-        )}
+          <div className="drawer-spec-row">
+            <span className="drawer-spec-label">{t('vacancies.filter_region')}</span>
+            <span className="drawer-spec-val">{t(`regions.${region}`) || region}</span>
+          </div>
+          <div className="drawer-spec-row">
+            <span className="drawer-spec-label">{t('common.experience_years')}</span>
+            <span className="drawer-spec-val">{experienceYears} {t('common.experience_years')}</span>
+          </div>
+        </div>
 
         {/* Skills Section */}
         {skillsList.length > 0 && (
-          <div>
-            <h4 style={{ fontSize: '0.92rem', marginBottom: '8px', fontWeight: 600 }}>
-              {t('resumes.skills_header')}
-            </h4>
+          <div className="drawer-section-card">
+            <span className="drawer-section-title">{t('resumes.skills_header')}</span>
             <div className="skills-wrap">
               {skillsList.map((skill, idx) => (
-                <span key={idx} className="skill-tag" style={{ fontSize: '0.82rem', padding: '4px 10px' }}>
+                <span key={idx} className="skill-tag">
                   {skill}
                 </span>
               ))}
@@ -128,93 +121,39 @@ export function ResumeDetailModal({ resume, isOpen, onClose }) {
 
         {/* Bio / About Section */}
         {bio && (
-          <div>
-            <h4 style={{ fontSize: '0.92rem', marginBottom: '6px', fontWeight: 600 }}>
-              {t('resumes.bio_header')}
-            </h4>
-            <div
-              style={{
-                background: 'var(--bg-input)',
-                padding: '12px 14px',
-                borderRadius: 'var(--radius-md)',
-                fontSize: '0.88rem',
-                lineHeight: 1.5,
-                color: 'var(--text-secondary)',
-                whiteSpace: 'pre-wrap',
-                border: '1px solid var(--border-subtle)',
-              }}
-            >
-              {bio}
-            </div>
+          <div className="drawer-section-card">
+            <span className="drawer-section-title">{t('resumes.bio_header')}</span>
+            <p className="drawer-section-body">{bio}</p>
           </div>
         )}
 
         {/* Contacts Section */}
         {displayContacts && (
-          <div>
-            <h4 style={{ fontSize: '0.92rem', marginBottom: '6px', fontWeight: 600 }}>
-              {t('common.contacts')}
-            </h4>
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                alignItems: 'center',
-                gap: '10px',
-              }}
-            >
-              <div
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  color: 'var(--text-primary)',
-                  fontWeight: 600,
-                  fontSize: '0.9rem',
-                }}
-              >
-                <Icon icon="solar:phone-calling-bold" width="16" height="16" style={{ color: 'var(--accent-primary)' }} />
+          <div className="drawer-section-card">
+            <span className="drawer-section-title">{t('common.contacts')}</span>
+            <div className="drawer-actions-row">
+              <div className="drawer-hero-sub">
+                <Icon icon="solar:phone-calling-bold" width="16" height="16" />
                 <span>{displayContacts}</span>
               </div>
-
               {(username || seekerTgId) && (
                 <button
                   type="button"
                   onClick={handleOpenTelegram}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '5px',
-                    fontSize: '0.82rem',
-                    color: 'var(--accent-primary)',
-                    background: 'var(--accent-subtle)',
-                    padding: '4px 10px',
-                    borderRadius: '16px',
-                    fontWeight: 500,
-                    border: '1px solid rgba(var(--accent-primary-rgb, 59, 130, 246), 0.25)',
-                    cursor: 'pointer',
-                  }}
+                  className="drawer-tg-link-btn"
                 >
                   <Icon icon="solar:plain-bold" width="13" height="13" />
                   <span>{username ? `@${username}` : t('profile.contact_via_tg')}</span>
-                  <Icon icon="solar:arrow-right-up-linear" width="11" height="11" style={{ opacity: 0.7 }} />
+                  <Icon icon="solar:arrow-right-up-linear" width="12" height="12" />
                 </button>
               )}
             </div>
           </div>
         )}
 
-        {/* Footer Button */}
-        <div style={{ marginTop: '8px' }}>
-          <Button
-            variant="secondary"
-            size="md"
-            onClick={onClose}
-            style={{ width: '100%' }}
-          >
-            {t('common.close')}
-          </Button>
-        </div>
+        <Button variant="secondary" size="md" onClick={onClose}>
+          {t('common.close')}
+        </Button>
       </div>
     </Modal>
   );
