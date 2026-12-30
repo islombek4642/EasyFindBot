@@ -236,6 +236,23 @@ export function AdminPanelView({ onExit }) {
     }
   }, [isAdmin, activeSubTab, modStatus, loadModeration, loadUsers, userSearch, usersPage]);
 
+  useLayoutEffect(() => {
+    if (!isAdmin) return;
+    const updateGlider = () => {
+      const btn = adminBtnRefs.current[activeSubTab];
+      if (btn) {
+        setAdminGlider({ x: btn.offsetLeft, w: btn.offsetWidth });
+      }
+    };
+    updateGlider();
+    const timer = setTimeout(updateGlider, 340);
+    window.addEventListener('resize', updateGlider);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('resize', updateGlider);
+    };
+  }, [isAdmin, activeSubTab, isSuperAdmin]);
+
   if (!isAdmin) {
     return (
       <div className="page-content">
@@ -362,22 +379,6 @@ export function AdminPanelView({ onExit }) {
       : []),
     { key: 'exit', label: t('admin.tab_exit'), icon: 'solar:logout-2-bold' },
   ];
-
-  useLayoutEffect(() => {
-    const updateGlider = () => {
-      const btn = adminBtnRefs.current[activeSubTab];
-      if (btn) {
-        setAdminGlider({ x: btn.offsetLeft, w: btn.offsetWidth });
-      }
-    };
-    updateGlider();
-    const timer = setTimeout(updateGlider, 340);
-    window.addEventListener('resize', updateGlider);
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener('resize', updateGlider);
-    };
-  }, [activeSubTab, isSuperAdmin]);
 
   return (
     <div className="page-content">
