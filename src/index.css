@@ -1299,6 +1299,37 @@ a {
   background: var(--bg-surface-elevated);
 }
 
+.header-icon-btn {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--radius-full);
+  background: transparent;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.header-icon-btn:active {
+  transform: scale(0.95);
+}
+
+.header-icon-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-surface-elevated);
+}
+
+.header-icon-btn.active {
+  background: var(--accent-subtle);
+  color: var(--accent-primary);
+}
+
 @media (max-width: 360px) {
   .header-inner {
     padding: 0 10px;

@@ -20,7 +20,11 @@ import {
 import { CreateResumeModal } from './CreateResumeModal.jsx';
 import { ResumeDetailModal } from './ResumeDetailModal.jsx';
 
-export function ResumesView() {
+export function ResumesView({
+  showFilters = false,
+  viewMode = 'grid',
+  onActiveFiltersChange = null,
+}) {
   const { t } = useTranslation();
   const { resume } = useAuth();
   const [selectedResume, setSelectedResume] = useState(null);
@@ -35,8 +39,6 @@ export function ResumesView() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedRegion, setSelectedRegion] = useState('all');
-  const [showFilters, setShowFilters] = useState(false);
-  const [viewMode, setViewMode] = useState('grid');
 
   // Modal
   const [showCreateModal, setShowCreateModal] = useState(false);
@@ -121,6 +123,12 @@ export function ResumesView() {
     (searchQuery && searchQuery.trim().length > 0)
   );
 
+  useEffect(() => {
+    if (onActiveFiltersChange) {
+      onActiveFiltersChange(Boolean(selectedCategory !== 'all' || selectedRegion !== 'all'));
+    }
+  }, [selectedCategory, selectedRegion, onActiveFiltersChange]);
+
   return (
     <div className="page-content">
       {/* Top Gradient Bento Banner to Create/Edit Resume */}
@@ -144,7 +152,7 @@ export function ResumesView() {
         />
       </button>
 
-      {/* Search & Filter Bar */}
+      {/* Search Bar */}
       <div className="search-toolbar">
         <Input
           placeholder={t('resumes.search_placeholder')}
@@ -154,20 +162,6 @@ export function ResumesView() {
           rightIcon={searchQuery ? 'solar:close-circle-bold' : null}
           onRightIconClick={() => setSearchQuery('')}
           className="search-toolbar-input"
-        />
-        <Button
-          variant="secondary"
-          size="md"
-          icon={viewMode === 'grid' ? 'solar:list-bold' : 'solar:widget-2-bold'}
-          onClick={() => setViewMode((prev) => (prev === 'grid' ? 'list' : 'grid'))}
-          aria-label="Toggle layout"
-        />
-        <Button
-          variant={showFilters || selectedCategory !== 'all' || selectedRegion !== 'all' ? 'primary' : 'secondary'}
-          size="md"
-          icon="solar:tuning-bold"
-          onClick={() => setShowFilters(!showFilters)}
-          aria-label={t('common.filter')}
         />
       </div>
 

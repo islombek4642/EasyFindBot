@@ -23,6 +23,9 @@ export function App() {
   } = useDeepLink();
 
   const [activeTab, setActiveTab] = useState(initialRoute);
+  const [showFilters, setShowFilters] = useState(false);
+  const [viewMode, setViewMode] = useState('grid');
+  const [hasActiveFilters, setHasActiveFilters] = useState(false);
 
   // Synchronize initial route from deep link
   useEffect(() => {
@@ -30,6 +33,12 @@ export function App() {
       setActiveTab(initialRoute);
     }
   }, [initialRoute]);
+
+  const handleTabChange = (nextTab) => {
+    setShowFilters(false);
+    setHasActiveFilters(false);
+    setActiveTab(nextTab);
+  };
 
   // Inform Telegram client that Mini App is initialized and ready
   useEffect(() => {
@@ -43,27 +52,45 @@ export function App() {
     }
   }, []);
 
+  const showFilterControls = activeTab === ROUTES.VACANCIES || activeTab === ROUTES.RESUMES;
+
   return (
     <div className="app-container">
-      <AppHeader />
+      <AppHeader
+        showFilterControls={showFilterControls}
+        showFilters={showFilters}
+        hasActiveFilters={hasActiveFilters}
+        onToggleFilters={() => setShowFilters((prev) => !prev)}
+        viewMode={viewMode}
+        onToggleViewMode={() => setViewMode((prev) => (prev === 'grid' ? 'list' : 'grid'))}
+      />
 
       <main className="app-main">
         {activeTab === ROUTES.VACANCIES && (
           <VacanciesView
             initialVacancyId={deepLinkVacancyId}
             onClearInitialVacancyId={clearDeepLinkVacancyId}
+            showFilters={showFilters}
+            viewMode={viewMode}
+            onActiveFiltersChange={setHasActiveFilters}
           />
         )}
 
         {activeTab === ROUTES.POST_JOB && (
           <PostJobWizard
             onSuccess={() => {
-              setActiveTab(ROUTES.VACANCIES);
+              handleTabChange(ROUTES.VACANCIES);
             }}
           />
         )}
 
-        {activeTab === ROUTES.RESUMES && <ResumesView />}
+        {activeTab === ROUTES.RESUMES && (
+          <ResumesView
+            showFilters={showFilters}
+            viewMode={viewMode}
+            onActiveFiltersChange={setHasActiveFilters}
+          />
+        )}
 
         {activeTab === ROUTES.PROFILE && (
           <ProfileView
@@ -73,11 +100,11 @@ export function App() {
         )}
 
         {activeTab === ROUTES.ADMIN && (
-          <AdminPanelView onExit={() => setActiveTab(ROUTES.VACANCIES)} />
+          <AdminPanelView onExit={() => handleTabChange(ROUTES.VACANCIES)} />
         )}
       </main>
 
-      <BottomNav activeTab={activeTab} onTabChange={setActiveTab} />
+      <BottomNav activeTab={activeTab} onTabChange={handleTabChange} />
     </div>
   );
 }

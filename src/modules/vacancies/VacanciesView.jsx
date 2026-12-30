@@ -19,7 +19,13 @@ import {
 } from '../../components/common/index.js';
 import { VacancyDetailModal } from './VacancyDetailModal.jsx';
 
-export function VacanciesView({ initialVacancyId = null, onClearInitialVacancyId = null }) {
+export function VacanciesView({
+  initialVacancyId = null,
+  onClearInitialVacancyId = null,
+  showFilters = false,
+  viewMode = 'grid',
+  onActiveFiltersChange = null,
+}) {
   const { t } = useTranslation();
   const { user } = useAuth();
 
@@ -34,8 +40,6 @@ export function VacanciesView({ initialVacancyId = null, onClearInitialVacancyId
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [selectedRegion, setSelectedRegion] = useState('all');
   const [salaryMin, setSalaryMin] = useState('');
-  const [showFilters, setShowFilters] = useState(false);
-  const [viewMode, setViewMode] = useState('grid');
 
   // Detail Modal & Applied State
   const [activeVacancy, setActiveVacancy] = useState(null);
@@ -188,9 +192,17 @@ export function VacanciesView({ initialVacancyId = null, onClearInitialVacancyId
     (searchQuery && searchQuery.trim().length > 0)
   );
 
+  useEffect(() => {
+    if (onActiveFiltersChange) {
+      onActiveFiltersChange(
+        Boolean(selectedCategory !== 'all' || selectedRegion !== 'all' || salaryMin)
+      );
+    }
+  }, [selectedCategory, selectedRegion, salaryMin, onActiveFiltersChange]);
+
   return (
     <div className="page-content">
-      {/* Search & Filter Bar */}
+      {/* Search Bar */}
       <div className="search-toolbar">
         <Input
           placeholder={t('vacancies.search_placeholder')}
@@ -200,20 +212,6 @@ export function VacanciesView({ initialVacancyId = null, onClearInitialVacancyId
           rightIcon={searchQuery ? 'solar:close-circle-bold' : null}
           onRightIconClick={() => setSearchQuery('')}
           className="search-toolbar-input"
-        />
-        <Button
-          variant="secondary"
-          size="md"
-          icon={viewMode === 'grid' ? 'solar:list-bold' : 'solar:widget-2-bold'}
-          onClick={() => setViewMode((prev) => (prev === 'grid' ? 'list' : 'grid'))}
-          aria-label="Toggle layout"
-        />
-        <Button
-          variant={showFilters || selectedCategory !== 'all' || selectedRegion !== 'all' || salaryMin ? 'primary' : 'secondary'}
-          size="md"
-          icon="solar:tuning-bold"
-          onClick={() => setShowFilters(!showFilters)}
-          aria-label={t('common.filter')}
         />
       </div>
 

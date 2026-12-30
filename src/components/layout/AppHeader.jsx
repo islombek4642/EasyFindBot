@@ -7,7 +7,6 @@ import { Icon } from '@iconify/react';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useTranslation } from '../../locales/index.jsx';
 import { ThemeToggle } from '../common/ThemeToggle.jsx';
-import botAvatar from '../../../assets/bot_avatar.png';
 
 const LANG_FLAGS = {
   uz: 'circle-flags:uz',
@@ -15,7 +14,14 @@ const LANG_FLAGS = {
   en: 'circle-flags:us',
 };
 
-export function AppHeader() {
+export function AppHeader({
+  showFilterControls = false,
+  showFilters = false,
+  hasActiveFilters = false,
+  onToggleFilters,
+  viewMode = 'grid',
+  onToggleViewMode,
+}) {
   const { updateLanguage } = useAuth();
   const { lang, setLang, t } = useTranslation();
 
@@ -36,19 +42,36 @@ export function AppHeader() {
     <header className="app-header">
       <div className="header-inner">
         <div className="header-brand">
-          <div className="header-brand-group">
-            <div className="brand-icon-box" title="EasyFind">
-              <img
-                src={botAvatar}
-                alt="EasyFind"
-                className="brand-avatar-img"
-                onError={(e) => {
-                  e.target.style.display = 'none';
-                }}
-              />
+          {showFilterControls && (
+            <div className="header-control-pill">
+              <button
+                type="button"
+                className={`header-icon-btn ${showFilters || hasActiveFilters ? 'active' : ''}`}
+                onClick={onToggleFilters}
+                aria-label={t('common.filter')}
+                title={t('common.filter')}
+              >
+                <Icon icon="solar:tuning-bold" width="16" height="16" />
+                <span>{t('common.filter')}</span>
+              </button>
+
+              <span className="header-pill-divider" />
+
+              <button
+                type="button"
+                className="header-icon-btn"
+                onClick={onToggleViewMode}
+                aria-label="Toggle layout"
+                title="Toggle layout"
+              >
+                <Icon
+                  icon={viewMode === 'grid' ? 'solar:list-bold' : 'solar:widget-2-bold'}
+                  width="16"
+                  height="16"
+                />
+              </button>
             </div>
-            <span className="brand-title">EasyFind</span>
-          </div>
+          )}
         </div>
 
         <div className="header-control-pill">
