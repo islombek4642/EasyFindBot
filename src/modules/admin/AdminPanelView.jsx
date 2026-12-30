@@ -129,6 +129,9 @@ export function AdminPanelView({ onExit }) {
   const [adminsList, setAdminsList] = useState([]);
   const [superAdminId, setSuperAdminId] = useState(8756078762);
   const [userSearch, setUserSearch] = useState('');
+  const [usersPage, setUsersPage] = useState(1);
+  const [usersTotal, setUsersTotal] = useState(0);
+  const [usersHasMore, setUsersHasMore] = useState(false);
   const [usersLoading, setUsersLoading] = useState(false);
   const [newAdminId, setNewAdminId] = useState('');
   const [adminActionBusy, setAdminActionBusy] = useState(false);
@@ -199,13 +202,15 @@ export function AdminPanelView({ onExit }) {
     }
   }, [modStatus]);
 
-  const loadUsers = useCallback(async (q = userSearch) => {
+  const loadUsers = useCallback(async (q = userSearch, pageNum = usersPage) => {
     try {
       setUsersLoading(true);
-      const res = await api.adminGetUsers({ search: q, page: 1, limit: 30 });
+      const res = await api.adminGetUsers({ search: q, page: pageNum, limit: 15 });
       if (res?.success) {
         setUsersList(res.items || []);
         setAdminsList(res.admins || []);
+        setUsersTotal(res.total || 0);
+        setUsersHasMore(Boolean(res.hasMore));
         if (res.superAdminTgId) setSuperAdminId(res.superAdminTgId);
       }
     } catch (err) {
@@ -213,7 +218,7 @@ export function AdminPanelView({ onExit }) {
     } finally {
       setUsersLoading(false);
     }
-  }, [userSearch]);
+  }, [userSearch, usersPage]);
 
   useEffect(() => {
     if (!isAdmin) return;
@@ -225,9 +230,9 @@ export function AdminPanelView({ onExit }) {
     if (activeSubTab === ADMIN_TABS.MODERATION) {
       loadModeration(modStatus);
     } else if (activeSubTab === ADMIN_TABS.USERS) {
-      loadUsers(userSearch);
+      loadUsers(userSearch, usersPage);
     }
-  }, [isAdmin, activeSubTab, modStatus, loadModeration, loadUsers, userSearch]);
+  }, [isAdmin, activeSubTab, modStatus, loadModeration, loadUsers, userSearch, usersPage]);
 
   if (!isAdmin) {
     return (
@@ -604,9 +609,15 @@ export function AdminPanelView({ onExit }) {
             placeholder={t('admin.users_search')}
             icon="solar:magnifer-linear"
             value={userSearch}
-            onChange={(e) => setUserSearch(e.target.value)}
+            onChange={(e) => {
+              setUserSearch(e.target.value);
+              setUsersPage(1);
+            }}
             rightIcon={userSearch ? 'solar:close-circle-bold' : null}
-            onRightIconClick={() => setUserSearch('')}
+            onRightIconClick={() => {
+              setUserSearch('');
+              setUsersPage(1);
+            }}
           />
 
           {isSuperAdmin && (
@@ -691,6 +702,32 @@ export function AdminPanelView({ onExit }) {
                   </Badge>
                 </div>
               ))}
+
+              {usersTotal > 15 && (
+                <div className="glass-card admin-pagination">
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    icon="solar:alt-arrow-left-linear"
+                    disabled={usersPage <= 1}
+                    onClick={() => setUsersPage((p) => Math.max(1, p - 1))}
+                  >
+                    {t('common.back')}
+                  </Button>
+                  <span className="admin-pagination-info">
+                    {usersPage} / {Math.max(1, Math.ceil(usersTotal / 15))} ({usersTotal})
+                  </span>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    icon="solar:alt-arrow-right-linear"
+                    disabled={!usersHasMore}
+                    onClick={() => setUsersPage((p) => p + 1)}
+                  >
+                    {t('common.next')}
+                  </Button>
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -852,33 +889,44 @@ export function AdminPanelView({ onExit }) {
         />
       </Modal>
 
-      {/* Dedicated Admin Bottom Navigation Dock */}
+      {/* Dedicated Admin Bottom Navigation Dock with Smooth Gliding Pill */}
       <nav className="floating-bottom-nav">
-        <div className={`nav-inner ${adminTabs.length === 5 ? 'nav-inner-5' : ''}`}>
-          {adminTabs.map((tab) => {
-            const isActive = activeSubTab === tab.key;
-            return (
-              <button
-                key={tab.key}
-                type="button"
-                className={`nav-tab-btn ${isActive ? 'active' : ''}`}
-                onClick={() => {
-                  if (tab.key === 'exit') {
-                    if (onExit) onExit();
-                    return;
-                  }
-                  setActiveSubTab(tab.key);
-                }}
-              >
-                <span className="nav-icon">
-                  <Icon icon={tab.icon} width="21" height="21" />
-                </span>
-                <span>{tab.label}</span>
-              </button>
-            );
-          })}
+        <div className="nav-pill-dock">
+          <div
+            className="nav-track"
+            style={{
+              '--tab-count': adminTabs.length,
+              '--active-idx': Math.max(0, adminTabs.findIndex((tb) => tb.key === activeSubTab)),
+            }}
+          >
+            <span className="nav-glider" />
+            {adminTabs.map((tab) => {
+              const isActive = activeSubTab === tab.key;
+              return (
+                <button
+                  key={tab.key}
+                  type="button"
+                  className={`nav-tab-btn ${isActive ? 'active' : ''}`}
+                  onClick={() => {
+                    if (tab.key === 'exit') {
+                      if (onExit) onExit();
+                      return;
+                    }
+                    setActiveSubTab(tab.key);
+                  }}
+                  aria-label={tab.label}
+                >
+                  <span className="nav-icon">
+                    <Icon icon={tab.icon} width="20" height="20" />
+                  </span>
+                  <span className="nav-tab-label">{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </nav>
     </div>
   );
 }
+

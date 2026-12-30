@@ -51,3 +51,4 @@ export default async function (input, ctx) {
     return { success: false, error: err?.message || 'Failed to post test message' };
   }
 }
+

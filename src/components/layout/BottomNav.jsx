@@ -96,7 +96,7 @@ export function BottomNav({ activeTab, onTabChange }) {
     'U'
   ).charAt(0).toUpperCase();
 
-  const tabs = [
+  const dockTabs = [
     {
       key: ROUTES.VACANCIES,
       label: t('nav.vacancies'),
@@ -125,12 +125,10 @@ export function BottomNav({ activeTab, onTabChange }) {
           },
         ]
       : []),
-    {
-      key: ROUTES.PROFILE,
-      label: t('nav.profile'),
-      isProfile: true,
-    },
   ];
+
+  const activeDockIdx = dockTabs.findIndex((tab) => tab.key === activeTab);
+  const isProfileActive = activeTab === ROUTES.PROFILE;
 
   const handleTabClick = (key) => {
     if (activeTab === key) return;
@@ -146,25 +144,25 @@ export function BottomNav({ activeTab, onTabChange }) {
 
   return (
     <nav className={`floating-bottom-nav ${isKeyboardOpen ? 'keyboard-hidden' : ''}`}>
-      <div className={`nav-inner ${isAdmin ? 'nav-inner-5' : ''}`}>
-        {tabs.map((tab) => {
-          const isActive = activeTab === tab.key;
-          return (
-            <button
-              key={tab.key}
-              type="button"
-              className={`nav-tab-btn ${isActive ? 'active' : ''} ${tab.isProfile ? 'nav-tab-profile' : ''}`}
-              onClick={() => handleTabClick(tab.key)}
-            >
-              {tab.isProfile ? (
-                <span className={`nav-avatar-ring ${isActive ? 'active' : ''}`}>
-                  {profilePhoto ? (
-                    <img src={profilePhoto} alt={tab.label} className="nav-avatar-img" />
-                  ) : (
-                    <span className="nav-avatar-fallback">{profileInitial}</span>
-                  )}
-                </span>
-              ) : (
+      <div className="nav-pill-dock">
+        <div
+          className="nav-track"
+          style={{
+            '--tab-count': dockTabs.length,
+            '--active-idx': activeDockIdx >= 0 ? activeDockIdx : 0,
+          }}
+        >
+          <span className={`nav-glider ${activeDockIdx < 0 ? 'hidden' : ''}`} />
+          {dockTabs.map((tab) => {
+            const isActive = activeTab === tab.key;
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                className={`nav-tab-btn ${isActive ? 'active' : ''}`}
+                onClick={() => handleTabClick(tab.key)}
+                aria-label={tab.label}
+              >
                 <span className="nav-icon">
                   <Icon
                     icon={isActive ? tab.icon : tab.iconOutline}
@@ -172,12 +170,26 @@ export function BottomNav({ activeTab, onTabChange }) {
                     height="22"
                   />
                 </span>
-              )}
-              <span>{tab.label}</span>
-            </button>
-          );
-        })}
+                <span className="nav-tab-label">{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
+
+      <button
+        type="button"
+        className={`nav-profile-orb ${isProfileActive ? 'active' : ''}`}
+        onClick={() => handleTabClick(ROUTES.PROFILE)}
+        aria-label={t('nav.profile')}
+        title={t('nav.profile')}
+      >
+        {profilePhoto ? (
+          <img src={profilePhoto} alt={t('nav.profile')} className="nav-avatar-img" />
+        ) : (
+          <span className="nav-avatar-fallback">{profileInitial}</span>
+        )}
+      </button>
     </nav>
   );
 }

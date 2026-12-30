@@ -43829,7 +43829,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/modules/admin/AdminPanelView.jsx",
-      "source_location": "L235",
+      "source_location": "L240",
       "weight": 1.0
     },
     {
@@ -43841,7 +43841,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/modules/admin/AdminPanelView.jsx",
-      "source_location": "L366",
+      "source_location": "L371",
       "weight": 1.0
     },
     {
@@ -43853,7 +43853,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/modules/admin/AdminPanelView.jsx",
-      "source_location": "L375",
+      "source_location": "L380",
       "weight": 1.0
     },
     {
@@ -43865,7 +43865,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/modules/admin/AdminPanelView.jsx",
-      "source_location": "L435",
+      "source_location": "L440",
       "weight": 1.0
     },
     {
@@ -43877,7 +43877,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/modules/admin/AdminPanelView.jsx",
-      "source_location": "L571",
+      "source_location": "L576",
       "weight": 1.0
     },
     {
@@ -43889,7 +43889,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/modules/admin/AdminPanelView.jsx",
-      "source_location": "L603",
+      "source_location": "L608",
       "weight": 1.0
     },
     {
@@ -43901,7 +43901,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "src/modules/admin/AdminPanelView.jsx",
-      "source_location": "L816",
+      "source_location": "L853",
       "weight": 1.0
     },
     {
@@ -88068,5 +88068,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "3c1305bb675388e0125a934ec2e8762a7e99c5f0"
+  "built_at_commit": "5f4ce42c035db39f49b5fd7c1707ecda5ede96c5"
 }

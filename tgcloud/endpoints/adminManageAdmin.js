@@ -50,3 +50,4 @@ export default async function (input, ctx) {
 
   return { success: true, role: 'seeker', tgId: targetTgId };
 }
+
