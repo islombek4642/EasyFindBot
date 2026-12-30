@@ -309,12 +309,16 @@ a {
   width: var(--glider-w, 25%);
   transform: translate3d(var(--glider-x, 0px), 0, 0);
   border-radius: 20px;
-  background: radial-gradient(circle at 50% 60%, rgba(42, 171, 238, 0.32) 0%, rgba(42, 171, 238, 0.09) 75%);
-  border: 1px solid rgba(42, 171, 238, 0.28);
-  box-shadow: 0 0 18px rgba(42, 171, 238, 0.18);
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), width 340ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
   pointer-events: none;
   z-index: 0;
+}
+
+[data-theme='light'] .nav-glider {
+  background: rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(15, 23, 42, 0.08);
 }
 
 .nav-glider.hidden {
@@ -347,7 +351,7 @@ a {
 .nav-tab-btn.active {
   flex: 1.6 0 auto;
   padding: 0 12px;
-  color: var(--accent-primary);
+  color: var(--text-primary);
   gap: 2px;
 }
 
@@ -356,12 +360,17 @@ a {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), background 220ms ease, color 220ms ease;
 }
 
 .nav-tab-btn.active .nav-icon {
   transform: scale(1.06);
-  color: var(--accent-primary);
+  background: var(--nav-badge-color, #FF9500);
+  color: #ffffff;
 }
 
 .nav-tab-label {
@@ -408,9 +417,9 @@ a {
 }
 
 .nav-profile-orb.active {
-  border-color: var(--accent-primary);
+  border-color: var(--text-primary);
   transform: scale(1.06);
-  box-shadow: 0 0 0 4px var(--accent-subtle), var(--shadow-lg);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.14), var(--shadow-lg);
 }
 
 /* --------------------------------------------------------------------------

@@ -103,18 +103,21 @@ export function BottomNav({ activeTab, onTabChange }) {
       label: t('nav.vacancies'),
       icon: 'solar:suitcase-tag-bold',
       iconOutline: 'solar:suitcase-tag-linear',
+      color: '#FF9500',
     },
     {
       key: ROUTES.POST_JOB,
       label: t('nav.post_job'),
       icon: 'solar:add-circle-bold',
       iconOutline: 'solar:add-circle-linear',
+      color: '#34C759',
     },
     {
       key: ROUTES.RESUMES,
       label: t('nav.resumes'),
       icon: 'solar:users-group-rounded-bold',
       iconOutline: 'solar:users-group-rounded-linear',
+      color: '#AF52DE',
     },
     ...(isAdmin
       ? [
@@ -123,6 +126,7 @@ export function BottomNav({ activeTab, onTabChange }) {
             label: t('nav.admin'),
             icon: 'solar:shield-star-bold',
             iconOutline: 'solar:shield-star-linear',
+            color: '#FF3B30',
           },
         ]
       : []),
@@ -181,14 +185,15 @@ export function BottomNav({ activeTab, onTabChange }) {
                 ref={(el) => { btnRefs.current[tab.key] = el; }}
                 type="button"
                 className={`nav-tab-btn ${isActive ? 'active' : ''}`}
+                style={{ '--nav-badge-color': tab.color }}
                 onClick={() => handleTabClick(tab.key)}
                 aria-label={tab.label}
               >
                 <span className="nav-icon">
                   <Icon
                     icon={isActive ? tab.icon : tab.iconOutline}
-                    width="22"
-                    height="22"
+                    width={isActive ? '15' : '20'}
+                    height={isActive ? '15' : '20'}
                   />
                 </span>
                 <span className="nav-tab-label">{tab.label}</span>

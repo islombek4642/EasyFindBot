@@ -395,13 +395,13 @@ export function AdminPanelView({ onExit }) {
   const employersPct = 100 - seekersPct;
 
   const adminTabs = [
-    { key: ADMIN_TABS.STATS, label: t('admin.tab_stats'), icon: 'solar:chart-2-bold' },
-    { key: ADMIN_TABS.MODERATION, label: t('admin.tab_mod'), icon: 'solar:clipboard-check-bold' },
-    { key: ADMIN_TABS.USERS, label: t('admin.tab_users'), icon: 'solar:users-group-rounded-bold' },
+    { key: ADMIN_TABS.STATS, label: t('admin.tab_stats'), icon: 'solar:chart-2-bold', color: '#FF9500' },
+    { key: ADMIN_TABS.MODERATION, label: t('admin.tab_mod'), icon: 'solar:clipboard-check-bold', color: '#34C759' },
+    { key: ADMIN_TABS.USERS, label: t('admin.tab_users'), icon: 'solar:users-group-rounded-bold', color: '#AF52DE' },
     ...(isSuperAdmin
-      ? [{ key: ADMIN_TABS.SETTINGS, label: t('admin.tab_settings'), icon: 'solar:settings-bold' }]
+      ? [{ key: ADMIN_TABS.SETTINGS, label: t('admin.tab_settings'), icon: 'solar:settings-bold', color: '#5856D6' }]
       : []),
-    { key: 'exit', label: t('admin.tab_exit'), icon: 'solar:logout-2-bold' },
+    { key: 'exit', label: t('admin.tab_exit'), icon: 'solar:logout-2-bold', color: '#FF3B30' },
   ];
 
   return (
@@ -1050,6 +1050,7 @@ export function AdminPanelView({ onExit }) {
                   ref={(el) => { adminBtnRefs.current[tab.key] = el; }}
                   type="button"
                   className={`nav-tab-btn ${isActive ? 'active' : ''}`}
+                  style={{ '--nav-badge-color': tab.color }}
                   onClick={() => {
                     if (tab.key === 'exit') {
                       if (onExit) onExit();
@@ -1060,7 +1061,7 @@ export function AdminPanelView({ onExit }) {
                   aria-label={tab.label}
                 >
                   <span className="nav-icon">
-                    <Icon icon={tab.icon} width="20" height="20" />
+                    <Icon icon={tab.icon} width={isActive ? '15' : '20'} height={isActive ? '15' : '20'} />
                   </span>
                   <span className="nav-tab-label">{tab.label}</span>
                 </button>
